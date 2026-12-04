@@ -633,31 +633,109 @@ footer strong {color:#416d98}
     </div>
 </section>
     
-<a href="#week13-2">Week 13-2</a>
+<a href="./week13-2/index.html" target="_blank">
+  Open Week 13-2 →
+</a>
     
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 13-2 | React Router</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:35px 18px;background:#f1f7ff;color:#30445c;font-family:Arial,sans-serif}
+.container{max-width:950px;margin:auto}
+header{text-align:center;margin-bottom:35px}
+h1,h2{color:#477fb8}
+.subtitle{color:#71869c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:white;padding:23px;border-radius:17px;border:1px solid #d8e8f8;box-shadow:0 5px 18px #789fc51a}
+.card h2{font-size:19px}
+.card button{background:#78aee8;color:white;border:0;padding:9px 16px;border-radius:20px;cursor:pointer}
+.card button:hover{background:#3978bd}
+.tag{display:inline-block;background:#e8f3ff;color:#3978bd;padding:5px 10px;border-radius:20px;margin:3px;font-size:12px}
+.details{display:none;background:#f5faff;padding:13px;border-radius:12px;margin-top:12px}
+footer{text-align:center;color:#8293a5;margin-top:35px}
+</style>
+</head>
+<body>
+<div class="container">
 
-<!-- WEEK 13-2 -->
-<section class="week" id="week13-2">
-  <div class="week-heading">
-    <h2>Week 13-2 – React Router</h2>
-    <span class="week-label">React Portfolio Assignment</span>
-  </div>
+<header>
+<p class="subtitle">WEB PROGRAMMING · 2026</p>
+<h1>Week 13-2: React Router</h1>
+<p class="subtitle">React Portfolio Assignment</p>
+</header>
 
-  <p class="week-description">
-    Practiced React Router, page navigation, dynamic routes,
-    project filtering, and React forms.
-  </p>
+<div class="grid">
 
-  <div class="project-grid">
+<div class="card">
+<h2>Task 1 – Router Setup</h2>
+<p>Set up BrowserRouter, Routes and Route.</p>
+<span class="tag">React Router</span>
+<button onclick="show(1)">View Details</button>
+<div class="details" id="detail1">Created routes for a React single-page application.</div>
+</div>
 
-    <a class="project-card" href="week13-2/" target="_blank">
-      <strong>Week 13-2 – React Router Portfolio</strong>
-      <p>Explore my React Router assignment and six completed tasks.</p>
-      <small>View Assignment →</small>
-    </a>
+<div class="card">
+<h2>Task 2 – Shared Layout</h2>
+<p>Created shared navigation and footer components.</p>
+<span class="tag">NavLink</span><span class="tag">Outlet</span>
+<button onclick="show(2)">View Details</button>
+<div class="details" id="detail2">Used NavLink for page navigation and Outlet for nested pages.</div>
+</div>
 
-  </div>
-</section>
+<div class="card">
+<h2>Task 3 – Portfolio Pages</h2>
+<p>Created Home, About, Projects and Contact pages.</p>
+<span class="tag">Components</span>
+<button onclick="show(3)">View Details</button>
+<div class="details" id="detail3">Organized the portfolio into separate reusable page components.</div>
+</div>
+
+<div class="card">
+<h2>Task 4 – Project Filtering</h2>
+<p>Filter projects by technology.</p>
+<span class="tag">useState</span><span class="tag">filter()</span>
+<button onclick="show(4)">View Details</button>
+<div class="details" id="detail4">Used useState and JavaScript filter() to show selected projects.</div>
+</div>
+
+<div class="card">
+<h2>Task 5 – Dynamic Details</h2>
+<p>Display individual project information.</p>
+<span class="tag">useParams</span><span class="tag">useNavigate</span>
+<button onclick="show(5)">View Details</button>
+<div class="details" id="detail5">Used URL parameters to find project details and navigate back.</div>
+</div>
+
+<div class="card">
+<h2>Task 6 – Contact & 404</h2>
+<p>Created a controlled form and Not Found page.</p>
+<span class="tag">React Forms</span><span class="tag">404</span>
+<button onclick="show(6)">View Details</button>
+<div class="details" id="detail6">Used React state to manage form inputs and added a fallback 404 route.</div>
+</div>
+
+</div>
+
+<footer>
+<p>Smriti Shrestha · Gachon University</p>
+</footer>
+</div>
+
+<script>
+function show(number){
+ const box=document.getElementById("detail"+number);
+ box.style.display=box.style.display==="block"?"none":"block";
+}
+</script>
+</body>
+</html>
+
+
 
 <!-- FINAL PROJECT -->
 <section class="week" id="final-project">
