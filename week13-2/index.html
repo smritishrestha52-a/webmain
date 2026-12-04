@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 13-2 | React Router Tasks</title>
 <style>
 *{box-sizing:border-box}
@@ -26,196 +26,137 @@ footer{text-align:center;color:#8293a5;margin-top:30px}
 </head>
 <body>
 <div class="container">
-
 <header>
 <p>WEB PROGRAMMING · 2026</p>
 <h1>Week 13-2: React Router</h1>
 <p>Interactive Assignment Tasks</p>
 </header>
 
-<div class="grid">
-<div class="card">
-<h2>Task 1 – Router Setup</h2>
-<p>Explore routes and page navigation.</p>
-<span class="tag">BrowserRouter</span><span class="tag">Routes</span>
-<button onclick="openTask(1)">Open Task →</button>
-</div>
-
-<div class="card">
-<h2>Task 2 – Shared Layout</h2>
-<p>Try a shared navigation bar and layout.</p>
-<span class="tag">NavLink</span><span class="tag">Outlet</span>
-<button onclick="openTask(2)">Open Task →</button>
-</div>
-
-<div class="card">
-<h2>Task 3 – Portfolio Pages</h2>
-<p>Explore the Home, About, Projects and Contact pages.</p>
-<span class="tag">Components</span>
-<button onclick="openTask(3)">Open Task →</button>
-</div>
-
-<div class="card">
-<h2>Task 4 – Project Filtering</h2>
-<p>Filter projects by their technology.</p>
-<span class="tag">useState</span><span class="tag">filter()</span>
-<button onclick="openTask(4)">Open Task →</button>
-</div>
-
-<div class="card">
-<h2>Task 5 – Dynamic Details</h2>
-<p>Select a project and view its details.</p>
-<span class="tag">useParams</span><span class="tag">useNavigate</span>
-<button onclick="openTask(5)">Open Task →</button>
-</div>
-
-<div class="card">
-<h2>Task 6 – Contact & 404</h2>
-<p>Try form validation and the not-found page.</p>
-<span class="tag">Forms</span><span class="tag">404</span>
-<button onclick="openTask(6)">Open Task →</button>
-</div>
-</div>
-
+<div class="grid" id="taskGrid"></div>
 <div id="demo" class="demo">
-<button onclick="closeTask()">← Back to Tasks</button>
+<button id="backButton">← Back to Tasks</button>
 <div id="demoContent"></div>
 </div>
-
-<footer>
-<p>Smriti Shrestha · Gachon University · 2026</p>
-</footer>
+<footer><p>Smriti Shrestha · Gachon University · 2026</p></footer>
 </div>
 
 <script>
 const projects=[
- {id:1,name:"Personal Portfolio",tech:"React",description:"A personal website showcasing my work."},
- {id:2,name:"Weather Dashboard",tech:"JavaScript",description:"An application displaying weather information."},
- {id:3,name:"Shopping Cart",tech:"React",description:"An interactive cart with price calculation."},
- {id:4,name:"Registration Form",tech:"HTML",description:"A student form with input validation."}
+{id:1,name:"Personal Portfolio",tech:"React",description:"A personal website showcasing my work."},
+{id:2,name:"Weather Dashboard",tech:"JavaScript",description:"An application displaying weather information."},
+{id:3,name:"Shopping Cart",tech:"React",description:"An interactive cart with price calculation."},
+{id:4,name:"Registration Form",tech:"HTML",description:"A student form with input validation."}
 ];
 
+const tasks=[
+["Task 1 – Router Setup","Explore routes and page navigation.","BrowserRouter · Routes"],
+["Task 2 – Shared Layout","Try a shared navigation bar and layout.","NavLink · Outlet"],
+["Task 3 – Portfolio Pages","Explore Home, About, Projects and Contact.","Components"],
+["Task 4 – Project Filtering","Filter projects by technology.","useState · filter()"],
+["Task 5 – Dynamic Details","Select a project and view its details.","useParams · useNavigate"],
+["Task 6 – Contact & 404","Try form validation and the not-found page.","Forms · 404"]
+];
+
+const grid=document.getElementById("taskGrid");
+const demo=document.getElementById("demo");
+const content=document.getElementById("demoContent");
+
+tasks.forEach((t,i)=>{
+const card=document.createElement("div");
+card.className="card";
+card.innerHTML=`<h2>${t[0]}</h2><p>${t[1]}</p><span class="tag">${t[2]}</span><br>`;
+const button=document.createElement("button");
+button.textContent="Open Task →";
+button.addEventListener("click",()=>openTask(i+1));
+card.appendChild(button);
+grid.appendChild(card);
+});
+
+document.getElementById("backButton").addEventListener("click",()=>{
+demo.classList.remove("show");
+grid.scrollIntoView({behavior:"smooth"});
+});
+
 function openTask(n){
- const box=document.getElementById("demo");
- const content=document.getElementById("demoContent");
- box.classList.add("show");
- let html="";
+let html="";
+if(n===1)html=`<h2>Task 1 – Router Setup</h2><p>Choose a route:</p>
+<button data-route="/">Home</button><button data-route="/about">About</button><button data-route="/projects">Projects</button>
+<div class="result" id="routeResult">Current route: /</div>`;
 
- if(n===1){
- html=`<h2>Task 1 – Router Setup</h2>
- <p>Choose a route to navigate between example pages.</p>
- <button onclick="route('/')">Home /</button>
- <button onclick="route('/about')">About</button>
- <button onclick="route('/projects')">Projects</button>
- <div class="result" id="routeResult">Current route: /</div>`;
- }
+if(n===2)html=`<h2>Task 2 – Shared Layout</h2><p>Try the shared navigation:</p>
+<div class="result"><button data-layout="Home">Home</button><button data-layout="About">About</button><button data-layout="Projects">Projects</button>
+<h3 id="layoutTitle">Home Page</h3><p id="layoutText">Welcome to the shared layout example.</p><hr><small>Shared Footer · Smriti Shrestha</small></div>`;
 
- if(n===2){
- html=`<h2>Task 2 – Shared Layout</h2>
- <p>Try the navigation links inside this shared layout.</p>
- <div class="result">
- <button onclick="layoutPage('Home')">Home</button>
- <button onclick="layoutPage('About')">About</button>
- <button onclick="layoutPage('Projects')">Projects</button>
- <h3 id="layoutTitle">Home Page</h3>
- <p id="layoutText">Welcome to the shared layout example.</p>
- <hr><small>Shared Footer · Smriti Shrestha</small>
- </div>`;
- }
+if(n===3)html=`<h2>Task 3 – Portfolio Pages</h2><p>Click each page:</p>
+<button data-page="Home">Home</button><button data-page="About">About</button><button data-page="Projects">Projects</button><button data-page="Contact">Contact</button>
+<div class="result" id="portfolioResult">Welcome to my portfolio!</div>`;
 
- if(n===3){
- html=`<h2>Task 3 – Portfolio Pages</h2>
- <p>Click each page to view its content.</p>
- <button onclick="portfolioPage('Home')">Home</button>
- <button onclick="portfolioPage('About')">About</button>
- <button onclick="portfolioPage('Projects')">Projects</button>
- <button onclick="portfolioPage('Contact')">Contact</button>
- <div class="result" id="portfolioResult">Welcome to my portfolio!</div>`;
- }
+if(n===4)html=`<h2>Task 4 – Project Filtering</h2><p>Select a technology:</p>
+<select id="techFilter"><option>All</option><option>React</option><option>JavaScript</option><option>HTML</option></select>
+<div id="filteredProjects"></div>`;
 
- if(n===4){
- html=`<h2>Task 4 – Project Filtering</h2>
- <p>Select a technology to filter projects.</p>
- <select id="techFilter" onchange="filterProjects()">
- <option>All</option><option>React</option><option>JavaScript</option><option>HTML</option>
- </select>
- <div id="filteredProjects"></div>`;
- }
+if(n===5)html=`<h2>Task 5 – Dynamic Project Details</h2><p>Select a project:</p>
+<select id="projectSelect"><option value="">Choose a project</option>${projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join("")}</select>
+<div class="result" id="projectResult">Project details will appear here.</div>
+<button id="projectBack">← Go Back</button>`;
 
- if(n===5){
- html=`<h2>Task 5 – Dynamic Project Details</h2>
- <p>Select a project to display its details.</p>
- <select id="projectSelect" onchange="projectDetails()">
- <option value="">Choose a project</option>
- ${projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join("")}
- </select>
- <div class="result" id="projectResult">Project details will appear here.</div>
- <button onclick="document.getElementById('projectResult').innerHTML='Returned to project list.'">← Go Back</button>`;
- }
+if(n===6)html=`<h2>Task 6 – Contact Form & 404</h2>
+<form id="contactForm"><label>Name</label><br><input id="contactName" required placeholder="Your name"><br>
+<label>Email</label><br><input type="email" required placeholder="Your email"><br>
+<label>Message</label><br><textarea required placeholder="Your message"></textarea><br>
+<button type="submit">Submit</button></form><div id="contactResult"></div>
+<hr><button id="show404">Test 404 Page</button>`;
 
- if(n===6){
- html=`<h2>Task 6 – Contact Form & 404</h2>
- <form onsubmit="contactSubmit(event)">
- <label>Name</label><input id="contactName" required placeholder="Your name">
- <label>Email</label><input id="contactEmail" type="email" required placeholder="Your email">
- <label>Message</label><textarea id="contactMessage" required placeholder="Your message"></textarea>
- <button type="submit">Submit</button>
- </form>
- <div id="contactResult"></div>
- <hr>
- <button onclick="document.getElementById('contactResult').innerHTML='<div class=result><h2>404 – Page Not Found</h2><p>This page does not exist.</p></div>'">Test 404 Page</button>`;
- }
+content.innerHTML=html;
+demo.classList.add("show");
+demo.scrollIntoView({behavior:"smooth"});
 
- content.innerHTML=html;
- box.scrollIntoView({behavior:"smooth"});
- if(n===4)filterProjects();
+content.querySelectorAll("[data-route]").forEach(b=>b.addEventListener("click",()=>{
+document.getElementById("routeResult").textContent="Current route: "+b.dataset.route;
+}));
+
+content.querySelectorAll("[data-layout]").forEach(b=>b.addEventListener("click",()=>{
+document.getElementById("layoutTitle").textContent=b.dataset.layout+" Page";
+document.getElementById("layoutText").textContent="You are viewing the "+b.dataset.layout+" page inside the shared layout.";
+}));
+
+content.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{
+const pages={Home:"Welcome to my portfolio!",About:"I am Smriti, a Computer Engineering student at Gachon University.",Projects:"Explore my web programming projects.",Contact:"You can contact me through the contact form."};
+document.getElementById("portfolioResult").textContent=pages[b.dataset.page];
+}));
+
+const filter=document.getElementById("techFilter");
+if(filter){
+const render=()=>{
+const selected=filter.value;
+const list=selected==="All"?projects:projects.filter(p=>p.tech===selected);
+document.getElementById("filteredProjects").innerHTML=list.map(p=>`<div class="result"><h3>${p.name}</h3><p>${p.description}</p><span class="tag">${p.tech}</span></div>`).join("")||"No projects found.";
+};
+filter.addEventListener("change",render);
+render();
 }
 
-function closeTask(){
- document.getElementById("demo").classList.remove("show");
-}
+const selector=document.getElementById("projectSelect");
+if(selector)selector.addEventListener("change",()=>{
+const p=projects.find(x=>x.id===Number(selector.value));
+document.getElementById("projectResult").innerHTML=p?`<h3>${p.name}</h3><p>${p.description}</p><span class="tag">${p.tech}</span>`:"Choose a project.";
+});
+const projectBack=document.getElementById("projectBack");
+if(projectBack)projectBack.addEventListener("click",()=>{
+selector.value="";
+document.getElementById("projectResult").textContent="Returned to project list.";
+});
 
-function route(path){
- document.getElementById("routeResult").textContent="Current route: "+path;
-}
-
-function layoutPage(page){
- document.getElementById("layoutTitle").textContent=page+" Page";
- document.getElementById("layoutText").textContent="You are viewing the "+page+" page inside the shared layout.";
-}
-
-function portfolioPage(page){
- const descriptions={
- Home:"Welcome to my portfolio!",
- About:"I am Smriti, a Computer Engineering student at Gachon University.",
- Projects:"Explore my web programming projects.",
- Contact:"You can contact me through the contact form."
- };
- document.getElementById("portfolioResult").textContent=descriptions[page];
-}
-
-function filterProjects(){
- const tech=document.getElementById("techFilter").value;
- const filtered=tech==="All"?projects:projects.filter(p=>p.tech===tech);
- document.getElementById("filteredProjects").innerHTML=filtered.map(p=>
- `<div class="result"><h3>${p.name}</h3><p>${p.description}</p><span class="tag">${p.tech}</span></div>`
- ).join("")||"No projects found.";
-}
-
-function projectDetails(){
- const id=Number(document.getElementById("projectSelect").value);
- const p=projects.find(x=>x.id===id);
- document.getElementById("projectResult").innerHTML=p?
- `<h3>${p.name}</h3><p>${p.description}</p><span class="tag">${p.tech}</span>`:
- "Choose a project.";
-}
-
-function contactSubmit(e){
- e.preventDefault();
- const name=document.getElementById("contactName").value;
- document.getElementById("contactResult").innerHTML=
- `<div class="result">Thank you, ${name}! Your form was submitted successfully.</div>`;
- e.target.reset();
+const form=document.getElementById("contactForm");
+if(form)form.addEventListener("submit",e=>{
+e.preventDefault();
+document.getElementById("contactResult").innerHTML=`<div class="result">Thank you, ${document.getElementById("contactName").value}! Your form was submitted successfully.</div>`;
+form.reset();
+});
+const show404=document.getElementById("show404");
+if(show404)show404.addEventListener("click",()=>{
+document.getElementById("contactResult").innerHTML='<div class="result"><h2>404 – Page Not Found</h2><p>This page does not exist.</p></div>';
+});
 }
 </script>
 </body>
