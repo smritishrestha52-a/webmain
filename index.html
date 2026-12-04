@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Smriti Shrestha | Web Programming Portfolio</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
@@ -16,19 +18,26 @@
     --text: #526984;
     --muted: #8799ae;
 }
-* { box-sizing: border-box; scroll-behavior: smooth; }
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     font-family: 'Nunito', sans-serif;
     color: var(--text);
     background: linear-gradient(180deg, #edf6ff, #fbfcff 55%, #f7f3ff);
 }
+
 header {
     padding: 85px 20px 75px;
     text-align: center;
     background: linear-gradient(135deg, #cce4ff, #e9f2ff 65%, #fcecf4);
     border-radius: 0 0 45px 45px;
 }
+
 .tag {
     display: inline-block;
     padding: 8px 18px;
@@ -39,18 +48,24 @@ header {
     font-weight: 900;
     letter-spacing: 1.5px;
 }
+
 header h1 {
     margin: 18px 0 5px;
     color: #3e6088;
     font-size: clamp(36px, 6vw, 55px);
     font-weight: 900;
 }
+
 header h2 {
     margin: 8px 0;
     color: #6786ad;
     font-size: clamp(19px, 3vw, 25px);
 }
-header p { color: #8198b3; }
+
+header p {
+    color: #8198b3;
+}
+
 nav {
     position: sticky;
     top: 8px;
@@ -67,6 +82,7 @@ nav {
     border-radius: 20px;
     box-shadow: 0 7px 24px #5279a318;
 }
+
 nav a {
     padding: 8px 12px;
     border-radius: 12px;
@@ -75,11 +91,33 @@ nav a {
     font-size: 12px;
     font-weight: 900;
 }
-nav a:hover { background: #e7f1ff; color: #3e6088; }
-main { width: 92%; max-width: 1080px; margin: auto; }
-.intro { text-align: center; margin-bottom: 38px; }
-.intro h2 { color: var(--dark); font-size: 29px; }
-.intro p { color: var(--muted); line-height: 1.7; }
+
+nav a:hover {
+    background: #e7f1ff;
+    color: #3e6088;
+}
+
+main {
+    width: 92%;
+    max-width: 1080px;
+    margin: auto;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.intro h2 {
+    color: var(--dark);
+    font-size: 29px;
+}
+
+.intro p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
 .week {
     margin-bottom: 25px;
     padding: 27px;
@@ -90,6 +128,7 @@ main { width: 92%; max-width: 1080px; margin: auto; }
     box-shadow: 0 8px 25px #5279a30d;
     scroll-margin-top: 100px;
 }
+
 .week-heading {
     display: flex;
     justify-content: space-between;
@@ -98,7 +137,13 @@ main { width: 92%; max-width: 1080px; margin: auto; }
     gap: 10px;
     margin-bottom: 18px;
 }
-.week-heading h2 { margin: 0; color: var(--dark); font-size: 23px; }
+
+.week-heading h2 {
+    margin: 0;
+    color: var(--dark);
+    font-size: 23px;
+}
+
 .week-label {
     padding: 7px 13px;
     border-radius: 25px;
@@ -107,16 +152,19 @@ main { width: 92%; max-width: 1080px; margin: auto; }
     font-size: 11px;
     font-weight: 900;
 }
+
 .week-description {
     color: var(--muted);
     font-size: 13px;
     line-height: 1.7;
 }
+
 .tasks {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 12px;
 }
+
 .tasks a {
     display: flex;
     justify-content: space-between;
@@ -133,13 +181,18 @@ main { width: 92%; max-width: 1080px; margin: auto; }
     font-weight: 900;
     transition: .2s;
 }
+
 .tasks a:hover {
     transform: translateY(-3px);
     background: #fff0f6;
     border-color: #f0d1df;
     color: #a87898;
 }
-.tasks a span { color: #91afd1; }
+
+.tasks a span {
+    color: #91afd1;
+}
+
 .week-page {
     display: inline-block;
     margin-top: 17px;
@@ -151,12 +204,17 @@ main { width: 92%; max-width: 1080px; margin: auto; }
     font-size: 12px;
     font-weight: 900;
 }
-.week-page:hover { background: #fcecf3; }
+
+.week-page:hover {
+    background: #fcecf3;
+}
+
 .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 14px;
 }
+
 .project-card {
     display: flex;
     flex-direction: column;
@@ -169,14 +227,99 @@ main { width: 92%; max-width: 1080px; margin: auto; }
     text-decoration: none;
     transition: .2s;
 }
+
 .project-card:hover {
     transform: translateY(-4px);
     background: #fff5f9;
     border-color: #edccdc;
 }
-.project-card strong { color: var(--dark); }
-.project-card p { color: var(--muted); font-size: 13px; line-height: 1.6; }
-.project-card small { margin-top: auto; color: #7899bd; font-weight: 900; }
+
+.project-card strong,
+.project-card h4 {
+    color: var(--dark);
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.project-card small {
+    margin-top: auto;
+    color: #7899bd;
+    font-weight: 900;
+}
+
+.week-section {
+    margin-bottom: 25px;
+    padding: 27px;
+    background: white;
+    border: 1px solid #dfebf8;
+    border-top: 4px solid #b9d7f7;
+    border-radius: 23px;
+    box-shadow: 0 8px 25px #5279a30d;
+    scroll-margin-top: 100px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-label {
+    color: #89a8cb;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+    margin: 7px 0;
+    color: var(--dark);
+    font-size: 25px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.week-part {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f7faff;
+    border: 1px solid #e2edf9;
+    border-radius: 18px;
+}
+
+.week-part h3 {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0;
+    color: var(--dark);
+    font-size: 17px;
+}
+
+.week-part h3 span {
+    color: #8ba8c8;
+    font-size: 12px;
+}
+
+.project-number {
+    color: #89a8cb;
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.project-link {
+    margin-top: auto;
+    color: #7899bd;
+    font-size: 12px;
+    font-weight: 900;
+}
+
 footer {
     margin-top: 55px;
     padding: 38px 15px;
@@ -187,16 +330,42 @@ footer {
     font-size: 13px;
     line-height: 1.8;
 }
-footer strong { color: #416d98; }
+
+footer strong {
+    color: #416d98;
+}
 
 @media(max-width:650px) {
-    header { padding: 60px 16px; }
-    nav { margin: 14px 9px 28px; }
-    nav a { padding: 7px 9px; font-size: 11px; }
-    main { width: 94%; }
-    .week { padding: 20px; }
-    .week-heading h2 { font-size: 20px; }
-    .tasks, .project-grid { grid-template-columns: 1fr; }
+    header {
+        padding: 60px 16px;
+    }
+
+    nav {
+        margin: 14px 9px 28px;
+    }
+
+    nav a {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    .week,
+    .week-section {
+        padding: 20px;
+    }
+
+    .week-heading h2 {
+        font-size: 20px;
+    }
+
+    .tasks,
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
@@ -380,14 +549,41 @@ footer strong { color: #416d98; }
         <h2>Week 9 – Part 1: Accessibility</h2>
         <span class="week-label">Accessibility Practice</span>
     </div>
-    <p class="week-description">Accessible HTML, semantic elements, keyboard navigation, and website accessibility testing.</p>
+    <p class="week-description">
+        Accessible HTML, semantic elements, keyboard navigation,
+        and website accessibility testing.
+    </p>
     <div class="project-grid">
-        <a class="project-card" href="week9%20part1/add%20alt%20text.html"><strong>01 · Add Alt Text</strong><p>Improving image accessibility with descriptive alternative text.</p><small>View assignment ↗</small></a>
-        <a class="project-card" href="week9%20part1/fix%20div%20-button.html"><strong>02 · Fix Div and Button</strong><p>Using accessible interactive elements and button behavior.</p><small>View assignment ↗</small></a>
-        <a class="project-card" href="week9%20part1/skip%20link.html"><strong>03 · Skip Link</strong><p>Creating keyboard-friendly website navigation.</p><small>View assignment ↗</small></a>
-        <a class="project-card" href="week9%20part1/lighthouse%20audit.html"><strong>04 · Lighthouse Audit</strong><p>Checking website accessibility and performance.</p><small>View assignment ↗</small></a>
-        <a class="project-card" href="week9%20part1/signup%20audit%20demo"><strong>05 · Signup Audit Demo</strong><p>Demonstrating accessibility improvements in a signup form.</p><small>View assignment ↗</small></a>
-        <a class="project-card" href="week9%20part1/Week_9-1_Accessibility_Report.pdf"><strong>Accessibility Report</strong><p>My Week 9 Part 1 accessibility audit report.</p><small>View PDF ↗</small></a>
+        <a class="project-card" href="week9%20part1/add%20alt%20text.html">
+            <strong>01 · Add Alt Text</strong>
+            <p>Improving image accessibility with descriptive alternative text.</p>
+            <small>View assignment ↗</small>
+        </a>
+        <a class="project-card" href="week9%20part1/fix%20div%20-button.html">
+            <strong>02 · Fix Div and Button</strong>
+            <p>Using accessible interactive elements and button behavior.</p>
+            <small>View assignment ↗</small>
+        </a>
+        <a class="project-card" href="week9%20part1/skip%20link.html">
+            <strong>03 · Skip Link</strong>
+            <p>Creating keyboard-friendly website navigation.</p>
+            <small>View assignment ↗</small>
+        </a>
+        <a class="project-card" href="week9%20part1/lighthouse%20audit.html">
+            <strong>04 · Lighthouse Audit</strong>
+            <p>Checking website accessibility and performance.</p>
+            <small>View assignment ↗</small>
+        </a>
+        <a class="project-card" href="week9%20part1/signup%20audit%20demo">
+            <strong>05 · Signup Audit Demo</strong>
+            <p>Demonstrating accessibility improvements in a signup form.</p>
+            <small>View assignment ↗</small>
+        </a>
+        <a class="project-card" href="week9%20part1/Week_9-1_Accessibility_Report.pdf">
+            <strong>Accessibility Report</strong>
+            <p>My Week 9 Part 1 accessibility audit report.</p>
+            <small>View PDF ↗</small>
+        </a>
     </div>
 </section>
 
@@ -397,11 +593,31 @@ footer strong { color: #416d98; }
         <span class="week-label">Website Optimization</span>
     </div>
     <div class="project-grid">
-        <a class="project-card" href="week%209%20part2/add%20defer.html"><strong>01 · Add Defer</strong><p>Understanding deferred JavaScript loading.</p><small>View assignment ↗</small></a>
-        <a class="project-card" href="week%209%20part2/lighthouse%20fixes.html"><strong>02 · Lighthouse Fixes</strong><p>Applying website performance improvements.</p><small>View assignment ↗</small></a>
-        <a class="project-card" href="week%209%20part2/lighthouse%20perfomance.html"><strong>03 · Lighthouse Audit</strong><p>Reviewing performance results.</p><small>View assignment ↗</small></a>
-        <a class="project-card" href="week%209%20part2/lighthouse_performance_updated.html"><strong>04 · Updated Performance</strong><p>Viewing the updated optimization assignment.</p><small>View assignment ↗</small></a>
-        <a class="project-card" href="week%209%20part2/web%20p%20picture.html"><strong>05 · WebP Picture</strong><p>Comparing image formats using the picture element.</p><small>View assignment ↗</small></a>
+        <a class="project-card" href="week%209%20part2/add%20defer.html">
+            <strong>01 · Add Defer</strong>
+            <p>Understanding deferred JavaScript loading.</p>
+            <small>View assignment ↗</small>
+        </a>
+        <a class="project-card" href="week%209%20part2/lighthouse%20fixes.html">
+            <strong>02 · Lighthouse Fixes</strong>
+            <p>Applying website performance improvements.</p>
+            <small>View assignment ↗</small>
+        </a>
+        <a class="project-card" href="week%209%20part2/lighthouse%20perfomance.html">
+            <strong>03 · Lighthouse Audit</strong>
+            <p>Reviewing performance results.</p>
+            <small>View assignment ↗</small>
+        </a>
+        <a class="project-card" href="week%209%20part2/lighthouse_performance_updated.html">
+            <strong>04 · Updated Performance</strong>
+            <p>Viewing the updated optimization assignment.</p>
+            <small>View assignment ↗</small>
+        </a>
+        <a class="project-card" href="week%209%20part2/web%20p%20picture.html">
+            <strong>05 · WebP Picture</strong>
+            <p>Comparing image formats using the picture element.</p>
+            <small>View assignment ↗</small>
+        </a>
     </div>
 </section>
 
@@ -411,16 +627,39 @@ footer strong { color: #416d98; }
         <span class="week-label">Weekly Exercises</span>
     </div>
     <div class="project-grid">
-        <a class="project-card" href="week%2010/exercise1.html"><strong>Exercise 1</strong><p>Week 10 practical programming exercise.</p><small>View exercise ↗</small></a>
-        <a class="project-card" href="week%2010/exercise%202.html"><strong>Exercise 2</strong><p>Week 10 practical programming exercise.</p><small>View exercise ↗</small></a>
-        <a class="project-card" href="week%2010/exercise%203.html"><strong>Exercise 3</strong><p>Week 10 practical programming exercise.</p><small>View exercise ↗</small></a>
-        <a class="project-card" href="week%2010/exercise%205.html"><strong>Exercise 5</strong><p>Week 10 practical programming exercise.</p><small>View exercise ↗</small></a>
-        <a class="project-card" href="week%2010/exercise6.html"><strong>Exercise 6</strong><p>Week 10 practical programming exercise.</p><small>View exercise ↗</small></a>
-        <a class="project-card" href="week%2010/portfolio%20imdex.html"><strong>Portfolio Exercise</strong><p>My additional Week 10 portfolio practice page.</p><small>View exercise ↗</small></a>
+        <a class="project-card" href="week%2010/exercise1.html">
+            <strong>Exercise 1</strong>
+            <p>Week 10 practical programming exercise.</p>
+            <small>View exercise ↗</small>
+        </a>
+        <a class="project-card" href="week%2010/exercise%202.html">
+            <strong>Exercise 2</strong>
+            <p>Week 10 practical programming exercise.</p>
+            <small>View exercise ↗</small>
+        </a>
+        <a class="project-card" href="week%2010/exercise%203.html">
+            <strong>Exercise 3</strong>
+            <p>Week 10 practical programming exercise.</p>
+            <small>View exercise ↗</small>
+        </a>
+        <a class="project-card" href="week%2010/exercise%205.html">
+            <strong>Exercise 5</strong>
+            <p>Week 10 practical programming exercise.</p>
+            <small>View exercise ↗</small>
+        </a>
+        <a class="project-card" href="week%2010/exercise6.html">
+            <strong>Exercise 6</strong>
+            <p>Week 10 practical programming exercise.</p>
+            <small>View exercise ↗</small>
+        </a>
+        <a class="project-card" href="week%2010/portfolio%20imdex.html">
+            <strong>Portfolio Exercise</strong>
+            <p>My additional Week 10 portfolio practice page.</p>
+            <small>View exercise ↗</small>
+        </a>
     </div>
 </section>
 
-<!-- WEEK 11 -->
 <section class="week-section" id="week11">
     <div class="section-heading">
         <p class="section-label">REACT COMPONENTS</p>
@@ -517,7 +756,7 @@ footer strong { color: #416d98; }
         and a three-step registration wizard.
     </p>
     <div class="project-grid">
-        <a class="project-card" href="week13-interactive-forms-studio.html" target="_blank" rel="noopener">
+        <a class="project-card" href="week13-interactive-forms-studio%20(1).html" target="_blank" rel="noopener">
             <strong>Week 13 – Interactive Forms Studio</strong>
             <p>Student Profile Editor, Study Guide, Course Feedback, Lecture Slides and Registration Wizard.</p>
             <small>Open Week 13 Projects ↗</small>
@@ -531,9 +770,21 @@ footer strong { color: #416d98; }
         <span class="week-label">Web Programming Final Project</span>
     </div>
     <div class="project-grid">
-        <a class="project-card" href="final%20project/index.html"><strong>Project Home</strong><p>Open the main page of my final project.</p><small>View project ↗</small></a>
-        <a class="project-card" href="final%20project/part1%20index.html"><strong>Project Part 1</strong><p>View the first part of the project proposal.</p><small>View part 1 ↗</small></a>
-        <a class="project-card" href="final%20project/part2%20index.html"><strong>Project Part 2</strong><p>View the second part of the project proposal.</p><small>View part 2 ↗</small></a>
+        <a class="project-card" href="final%20project/index.html">
+            <strong>Project Home</strong>
+            <p>Open the main page of my final project.</p>
+            <small>View project ↗</small>
+        </a>
+        <a class="project-card" href="final%20project/part1%20index.html">
+            <strong>Project Part 1</strong>
+            <p>View the first part of the project proposal.</p>
+            <small>View part 1 ↗</small>
+        </a>
+        <a class="project-card" href="final%20project/part2%20index.html">
+            <strong>Project Part 2</strong>
+            <p>View the second part of the project proposal.</p>
+            <small>View part 2 ↗</small>
+        </a>
     </div>
 </section>
 
