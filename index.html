@@ -1,4 +1,3 @@
- 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,417 +8,209 @@
 
 <style>
 :root {
-    --bg:#f3f8ff;
-    --surface:rgba(255,255,255,.83);
-    --text:#506985;
-    --dark:#34577e;
-    --muted:#8298b1;
-    --accent:#729bc7;
-    --border:#dce9f8;
-    --soft:#eaf3ff;
-    --shadow:0 12px 35px rgba(73,111,158,.09);
+    --blue: #668bb8;
+    --dark: #3e6088;
+    --light: #edf5ff;
+    --pink: #fcecf3;
+    --purple: #f1edff;
+    --text: #526984;
+    --muted: #8799ae;
 }
-body.dark {
-    --bg:#101c2d;
-    --surface:rgba(30,47,69,.91);
-    --text:#d1dfef;
-    --dark:#e1efff;
-    --muted:#a1b5cc;
-    --accent:#91b8e8;
-    --border:#344b67;
-    --soft:#253b56;
-    --shadow:0 12px 35px rgba(0,0,0,.2);
-}
-* {box-sizing:border-box}
-html {scroll-behavior:smooth;scroll-padding-top:100px}
+* { box-sizing: border-box; scroll-behavior: smooth; }
 body {
-    margin:0;
-    font-family:'Nunito',sans-serif;
-    color:var(--text);
-    background:var(--bg);
-    transition:background .4s,color .4s;
-    overflow-x:hidden;
-}
-#progress {
-    position:fixed;
-    top:0;left:0;
-    height:4px;width:0;
-    background:linear-gradient(90deg,#8ab9e8,#6b8fc5,#b4cfff);
-    z-index:1000;
-}
-.background-glow {
-    position:fixed;
-    width:400px;height:400px;
-    border-radius:50%;
-    filter:blur(100px);
-    opacity:.24;
-    pointer-events:none;
-    z-index:-1;
-    background:#a8d0ff;
-    animation:float 12s ease-in-out infinite alternate;
-}
-.glow-one {top:5%;left:-180px}
-.glow-two {right:-180px;top:45%;background:#c3d8ff;animation-delay:3s}
-@keyframes float {
-    from {transform:translate(0,0)}
-    to {transform:translate(80px,65px)}
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, #edf6ff, #fbfcff 55%, #f7f3ff);
 }
 header {
-    min-height:430px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:80px 20px;
-    position:relative;
-    overflow:hidden;
-    background:linear-gradient(125deg,#c5e0ff,#e8f3ff 55%,#dceaff);
-    border-radius:0 0 55px 55px;
+    padding: 85px 20px 75px;
+    text-align: center;
+    background: linear-gradient(135deg, #cce4ff, #e9f2ff 65%, #fcecf4);
+    border-radius: 0 0 45px 45px;
 }
-body.dark header {
-    background:linear-gradient(125deg,#233d5c,#1c304a,#304b6c);
-}
-.hero-content {animation:appear 1s ease both}
-@keyframes appear {
-    from {opacity:0;transform:translateY(25px)}
-    to {opacity:1;transform:translateY(0)}
-}
-.hero-tag {
-    display:inline-block;
-    padding:9px 20px;
-    border-radius:30px;
-    background:rgba(255,255,255,.75);
-    color:#6486ac;
-    font-size:11px;
-    font-weight:900;
-    letter-spacing:2px;
+.tag {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: white;
+    color: #7898bd;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
 }
 header h1 {
-    font-size:clamp(42px,7vw,72px);
-    line-height:1.1;
-    margin:22px 0 10px;
-    color:#34577e;
-    font-weight:900;
-    letter-spacing:-2px;
+    margin: 18px 0 5px;
+    color: #3e6088;
+    font-size: clamp(36px, 6vw, 55px);
+    font-weight: 900;
 }
-body.dark header h1 {color:#edf5ff}
 header h2 {
-    font-size:clamp(19px,3vw,27px);
-    color:#6286ae;
-    margin:8px 0;
+    margin: 8px 0;
+    color: #6786ad;
+    font-size: clamp(19px, 3vw, 25px);
 }
-body.dark header h2 {color:#bdd6f3}
-header p {color:#7894b4;font-size:15px}
-.hero-line {
-    width:65px;height:4px;
-    background:#8eb7e3;
-    border-radius:10px;
-    margin:24px auto;
-}
-.hero-button {
-    display:inline-block;
-    padding:12px 25px;
-    background:#668ebc;
-    color:white;
-    text-decoration:none;
-    border-radius:30px;
-    font-weight:900;
-    margin-top:10px;
-    box-shadow:0 8px 20px #668ebc40;
-    transition:.3s;
-}
-.hero-button:hover {transform:translateY(-4px);box-shadow:0 12px 25px #668ebc55}
+header p { color: #8198b3; }
 nav {
-    position:sticky;
-    top:10px;
-    z-index:100;
-    max-width:1150px;
-    width:94%;
-    margin:20px auto 40px;
-    padding:12px;
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:5px;
-    background:var(--surface);
-    backdrop-filter:blur(18px);
-    border:1px solid var(--border);
-    border-radius:20px;
-    box-shadow:var(--shadow);
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    max-width: 1100px;
+    margin: 22px auto 38px;
+    padding: 12px;
+    background: rgba(255,255,255,.96);
+    border: 1px solid #dfebf8;
+    border-radius: 20px;
+    box-shadow: 0 7px 24px #5279a318;
 }
 nav a {
-    text-decoration:none;
-    padding:8px 11px;
-    color:var(--text);
-    font-size:12px;
-    font-weight:900;
-    border-radius:12px;
-    transition:.25s;
+    padding: 8px 12px;
+    border-radius: 12px;
+    color: #6684a7;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 900;
 }
-nav a:hover {background:var(--soft);color:var(--accent)}
-.theme-btn {
-    position:fixed;
-    right:20px;bottom:20px;
-    z-index:200;
-    border:1px solid var(--border);
-    background:var(--surface);
-    backdrop-filter:blur(15px);
-    color:var(--dark);
-    border-radius:30px;
-    padding:12px 17px;
-    cursor:pointer;
-    font-family:inherit;
-    font-weight:900;
-    box-shadow:var(--shadow);
-}
-main {width:92%;max-width:1080px;margin:auto}
-.intro {text-align:center;margin:0 auto 38px;max-width:700px}
-.eyebrow {
-    color:var(--accent);
-    letter-spacing:2px;
-    font-weight:900;
-    font-size:11px;
-}
-.intro h2 {font-size:32px;color:var(--dark);margin:8px}
-.intro p {line-height:1.8;color:var(--muted)}
-.stats {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:15px;
-    margin:30px 0 45px;
-}
-.stat {
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:20px 12px;
-    text-align:center;
-    box-shadow:var(--shadow);
-}
-.stat strong {display:block;font-size:27px;color:var(--accent)}
-.stat span {font-size:12px;font-weight:800;color:var(--muted)}
+nav a:hover { background: #e7f1ff; color: #3e6088; }
+main { width: 92%; max-width: 1080px; margin: auto; }
+.intro { text-align: center; margin-bottom: 38px; }
+.intro h2 { color: var(--dark); font-size: 29px; }
+.intro p { color: var(--muted); line-height: 1.7; }
 .week {
-    margin-bottom:24px;
-    padding:28px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:24px;
-    box-shadow:var(--shadow);
-    scroll-margin-top:100px;
-    transition:border-color .3s,transform .3s;
+    margin-bottom: 25px;
+    padding: 27px;
+    background: white;
+    border: 1px solid #dfebf8;
+    border-top: 4px solid #b9d7f7;
+    border-radius: 23px;
+    box-shadow: 0 8px 25px #5279a30d;
+    scroll-margin-top: 100px;
 }
-.week:hover {border-color:#a9c9ed}
 .week-heading {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-bottom:15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
 }
-.week-heading h2 {
-    margin:0;
-    color:var(--dark);
-    font-size:23px;
-}
+.week-heading h2 { margin: 0; color: var(--dark); font-size: 23px; }
 .week-label {
-    background:var(--soft);
-    color:var(--accent);
-    border-radius:25px;
-    padding:7px 13px;
-    font-size:11px;
-    font-weight:900;
+    padding: 7px 13px;
+    border-radius: 25px;
+    background: #edf5ff;
+    color: #7796b9;
+    font-size: 11px;
+    font-weight: 900;
 }
-.description {
-    font-size:13px;
-    color:var(--muted);
-    line-height:1.8;
-    margin-bottom:17px;
-}
-.highlights {
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    margin:14px 0 19px;
-}
-.highlights span {
-    background:var(--soft);
-    color:var(--text);
-    padding:7px 12px;
-    border-radius:10px;
-    font-size:11px;
-    font-weight:800;
+.week-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
 }
 .tasks {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-    gap:12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
 }
 .tasks a {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
-    padding:15px;
-    background:var(--soft);
-    border:1px solid var(--border);
-    border-radius:14px;
-    color:var(--text);
-    font-size:13px;
-    font-weight:900;
-    text-decoration:none;
-    transition:transform .25s,background .25s,border-color .25s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 15px;
+    min-height: 52px;
+    background: #f1f7ff;
+    border: 1px solid #dfebf8;
+    border-radius: 14px;
+    color: #55779e;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 900;
+    transition: .2s;
 }
 .tasks a:hover {
-    transform:translateY(-4px);
-    background:var(--surface);
-    border-color:#94b8e1;
+    transform: translateY(-3px);
+    background: #fff0f6;
+    border-color: #f0d1df;
+    color: #a87898;
 }
-.tasks a span {color:var(--accent)}
+.tasks a span { color: #91afd1; }
 .week-page {
-    display:inline-block;
-    margin-top:17px;
-    color:var(--accent);
-    font-weight:900;
-    font-size:12px;
-    text-decoration:none;
+    display: inline-block;
+    margin-top: 17px;
+    padding: 10px 16px;
+    background: #e5f1ff;
+    border-radius: 12px;
+    color: #496f98;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 900;
 }
-.week-part {
-    padding:20px;
-    margin-top:17px;
-    background:var(--soft);
-    border:1px solid var(--border);
-    border-radius:19px;
-}
-.week-part h3 {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:10px;
-    color:var(--dark);
-    margin:0 0 17px;
-    font-size:18px;
-}
-.part-label {
-    font-size:11px;
-    background:var(--surface);
-    padding:7px 12px;
-    border-radius:20px;
-    color:var(--accent);
-}
+.week-page:hover { background: #fcecf3; }
 .project-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-    gap:14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
 }
 .project-card {
-    display:flex;
-    flex-direction:column;
-    min-height:170px;
-    padding:20px;
-    border-radius:17px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    text-decoration:none;
-    color:var(--text);
-    transition:transform .3s,box-shadow .3s,border-color .3s;
+    display: flex;
+    flex-direction: column;
+    min-height: 165px;
+    padding: 20px;
+    background: #f7faff;
+    border: 1px solid #dfebf8;
+    border-radius: 17px;
+    color: var(--text);
+    text-decoration: none;
+    transition: .2s;
 }
 .project-card:hover {
-    transform:translateY(-6px);
-    box-shadow:0 15px 30px #7096bd20;
-    border-color:#9dbfe5;
+    transform: translateY(-4px);
+    background: #fff5f9;
+    border-color: #edccdc;
 }
-.project-card strong {color:var(--dark);font-size:15px}
-.project-card p {font-size:12px;line-height:1.7;color:var(--muted)}
-.project-card small {
-    margin-top:auto;
-    color:var(--accent);
-    font-size:12px;
-    font-weight:900;
-}
-.project-number {
-    display:inline-block;
-    background:var(--soft);
-    color:var(--accent);
-    border-radius:9px;
-    padding:5px 9px;
-    font-size:11px;
-    font-weight:900;
-    width:max-content;
-}
-.week12 {
-    border:1px solid #a9c9ed;
-    background:linear-gradient(140deg,var(--surface),var(--soft));
-}
-.week12 .week-heading h2 {font-size:26px}
-.week12 .week-part {background:rgba(129,174,221,.09)}
-.final-card {
-    background:linear-gradient(145deg,var(--soft),var(--surface));
-}
-.final-card:hover {border-color:#83aede}
+.project-card strong { color: var(--dark); }
+.project-card p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.project-card small { margin-top: auto; color: #7899bd; font-weight: 900; }
 footer {
-    text-align:center;
-    padding:50px 20px;
-    margin-top:65px;
-    background:linear-gradient(130deg,#dcecff,#edf5ff);
-    color:#718baa;
-    border-radius:40px 40px 0 0;
-    font-size:13px;
-    line-height:1.8;
+    margin-top: 55px;
+    padding: 38px 15px;
+    text-align: center;
+    background: linear-gradient(110deg, #e3f0ff, #fcecf3);
+    color: #7893b4;
+    border-radius: 35px 35px 0 0;
+    font-size: 13px;
+    line-height: 1.8;
 }
-body.dark footer {background:#1b3049;color:#b0c5df}
-footer strong {color:#456b94}
-.reveal {
-    opacity:0;
-    transform:translateY(25px);
-    transition:opacity .7s ease,transform .7s ease;
-}
-.reveal.visible {opacity:1;transform:translateY(0)}
+footer strong { color: #416d98; }
+
 @media(max-width:650px) {
-    header {min-height:390px;padding:65px 15px}
-    nav {top:5px;width:96%;gap:2px}
-    nav a {font-size:10px;padding:7px}
-    main {width:94%}
-    .week {padding:19px}
-    .stats {gap:8px}
-    .stat {padding:14px 5px}
-    .stat strong {font-size:22px}
-    .project-grid,.tasks {grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce) {
-    *,*::before,*::after {
-        scroll-behavior:auto!important;
-        animation-duration:.01ms!important;
-        transition-duration:.01ms!important;
-    }
-    .reveal {opacity:1;transform:none}
+    header { padding: 60px 16px; }
+    nav { margin: 14px 9px 28px; }
+    nav a { padding: 7px 9px; font-size: 11px; }
+    main { width: 94%; }
+    .week { padding: 20px; }
+    .week-heading h2 { font-size: 20px; }
+    .tasks, .project-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 
 <body>
 
-<div id="progress"></div>
-<div class="background-glow glow-one"></div>
-<div class="background-glow glow-two"></div>
-
-<button class="theme-btn" id="themeBtn">☾ Dark Mode</button>
-
 <header>
-    <div class="hero-content">
-        <div class="hero-tag">✦ MY LEARNING JOURNEY · 2026 ✦</div>
-        <h1>Smriti Shrestha</h1>
-        <h2>Web Programming Portfolio</h2>
-        <p>Computer Engineering Student | Gachon University</p>
-        <div class="hero-line"></div>
-        <p>Learning · Building · Creating · Improving</p>
-        <a href="#activities" class="hero-button">Explore My Work ↓</a>
-    </div>
+    <div class="tag">✦ MY LEARNING JOURNEY ✦</div>
+    <h1>Smriti Shrestha</h1>
+    <h2>Web Programming Portfolio</h2>
+    <p>Computer Engineering Student | Gachon University</p>
 </header>
 
 <nav>
-    <a href="#activities">Overview</a>
     <a href="#week2">Week 2</a>
     <a href="#week3">Week 3</a>
     <a href="#week3-2">Week 3-2</a>
@@ -428,51 +219,30 @@ footer strong {color:#456b94}
     <a href="#week6">Week 6</a>
     <a href="#week7">Week 7</a>
     <a href="#week8">Week 8</a>
-    <a href="#week9">Week 9</a>
+    <a href="#week9">Week 9-1</a>
     <a href="#week9-part2">Week 9-2</a>
     <a href="#week10">Week 10</a>
     <a href="#week11">Week 11</a>
     <a href="#week12">Week 12</a>
+    <a href="#week13">Week 13</a>
     <a href="#final-project">Final Project</a>
 </nav>
 
 <main>
 
-<section class="intro reveal" id="activities">
-    <div class="eyebrow">WELCOME TO MY PORTFOLIO</div>
-    <h2>My Learning Journey ♡</h2>
+<section class="intro">
+    <h2>My Weekly Activities ♡</h2>
     <p>
-        This portfolio presents my progress throughout the Web Programming course.
-        Explore my HTML, CSS, JavaScript, API, accessibility, performance,
-        and React assignments, along with my final project.
+        Welcome to my Web Programming portfolio.
+        Here you can explore my weekly assignments,
+        coding exercises, and projects completed throughout the course.
     </p>
 </section>
 
-<section class="stats reveal">
-    <div class="stat">
-        <strong>12</strong>
-        <span>Learning Weeks</span>
-    </div>
-    <div class="stat">
-        <strong>HTML · CSS</strong>
-        <span>Web Foundations</span>
-    </div>
-    <div class="stat">
-        <strong>JavaScript · React</strong>
-        <span>Interactive Development</span>
-    </div>
-</section>
-
-<!-- WEEK 2 -->
-
-<section class="week reveal" id="week2">
+<section class="week" id="week2">
     <div class="week-heading">
         <h2>Week 2</h2>
         <span class="week-label">HTML Practice</span>
-    </div>
-    <p class="description">Introduction to webpage structure and fundamental HTML elements.</p>
-    <div class="highlights">
-        <span>HTML Structure</span><span>Text Elements</span><span>Links</span><span>Basic Webpages</span>
     </div>
     <div class="tasks">
         <a href="week2/t1.html">Task 1 <span>↗</span></a>
@@ -486,16 +256,10 @@ footer strong {color:#456b94}
     </div>
 </section>
 
-<!-- WEEK 3 -->
-
-<section class="week reveal" id="week3">
+<section class="week" id="week3">
     <div class="week-heading">
         <h2>Week 3</h2>
-        <span class="week-label">HTML & CSS</span>
-    </div>
-    <p class="description">Practicing webpage styling, layout, and visual presentation.</p>
-    <div class="highlights">
-        <span>CSS Styling</span><span>Colors</span><span>Layout</span><span>Web Design</span>
+        <span class="week-label">HTML and CSS</span>
     </div>
     <div class="tasks">
         <a href="week3/t1.html">Task 1 <span>↗</span></a>
@@ -508,16 +272,10 @@ footer strong {color:#456b94}
     </div>
 </section>
 
-<!-- WEEK 3-2 -->
-
-<section class="week reveal" id="week3-2">
+<section class="week" id="week3-2">
     <div class="week-heading">
         <h2>Week 3-2</h2>
         <span class="week-label">Extra Practice</span>
-    </div>
-    <p class="description">Additional practice to strengthen HTML and CSS fundamentals.</p>
-    <div class="highlights">
-        <span>HTML</span><span>CSS</span><span>Practice Exercises</span>
     </div>
     <div class="tasks">
         <a href="week3-2/task1.html">Task 1 <span>↗</span></a>
@@ -530,16 +288,10 @@ footer strong {color:#456b94}
     </div>
 </section>
 
-<!-- WEEK 4 -->
-
-<section class="week reveal" id="week4">
+<section class="week" id="week4">
     <div class="week-heading">
         <h2>Week 4</h2>
         <span class="week-label">Web Programming</span>
-    </div>
-    <p class="description">Practical webpage development and programming exercises.</p>
-    <div class="highlights">
-        <span>Web Development</span><span>HTML</span><span>CSS</span>
     </div>
     <div class="tasks">
         <a href="week4/task1.html">Task 1 <span>↗</span></a>
@@ -549,16 +301,10 @@ footer strong {color:#456b94}
     </div>
 </section>
 
-<!-- WEEK 5 -->
-
-<section class="week reveal" id="week5">
+<section class="week" id="week5">
     <div class="week-heading">
         <h2>Week 5</h2>
         <span class="week-label">JavaScript Practice</span>
-    </div>
-    <p class="description">Beginning interactive programming with JavaScript.</p>
-    <div class="highlights">
-        <span>JavaScript Basics</span><span>Variables</span><span>Functions</span><span>Interaction</span>
     </div>
     <div class="tasks">
         <a href="week5%20index.html/task1.html">Task 1 <span>↗</span></a>
@@ -567,20 +313,15 @@ footer strong {color:#456b94}
     </div>
 </section>
 
-<!-- WEEK 6 -->
-
-<section class="week reveal" id="week6">
+<section class="week" id="week6">
     <div class="week-heading">
         <h2>Week 6</h2>
-        <span class="week-label">JavaScript & API Projects</span>
+        <span class="week-label">JavaScript and API Projects</span>
     </div>
-    <p class="description">
-        Working with external APIs and displaying real-world information
-        through interactive web applications.
+    <p class="week-description">
+        Random jokes, API data, weather information, user profiles,
+        Pokémon search, country statistics, and cryptocurrency prices.
     </p>
-    <div class="highlights">
-        <span>API Integration</span><span>JSON Data</span><span>Fetch</span><span>Dynamic Content</span>
-    </div>
     <div class="tasks">
         <a href="week6/task1.html">Task 1 – Joke Corner <span>↗</span></a>
         <a href="week6/task2.html">Task 2 – JSONPlaceholder Posts <span>↗</span></a>
@@ -593,666 +334,206 @@ footer strong {color:#456b94}
     <a class="week-page" href="week6/index.html">Open Week 6 Task List →</a>
 </section>
 
-<!-- WEEK 7 -->
-
-<section class="week reveal" id="week7">
+<section class="week" id="week7">
     <div class="week-heading">
         <h2>Week 7</h2>
         <span class="week-label">Book Search Project</span>
-    </div>
-    <p class="description">Building a book search experience and practicing data retrieval.</p>
-    <div class="highlights">
-        <span>Search</span><span>API Data</span><span>Book Information</span>
     </div>
     <div class="tasks">
         <a href="week7/t1.html">Task 1 <span>↗</span></a>
         <a href="week7/t2.html">Task 2 <span>↗</span></a>
         <a href="week7/t3.html">Task 3 <span>↗</span></a>
+        <a href="week7/t4.html">Task 4 <span>↗</span></a>
+        <a href="week7/t5.html">Task 5 <span>↗</span></a>
+        <a href="week7/t6.html">Task 6 <span>↗</span></a>
     </div>
     <a class="week-page" href="week7/index.html">Open Week 7 Task List →</a>
 </section>
 
-<!-- WEEK 8 -->
-
-<section class="week reveal" id="week8">
+<section class="week" id="week8">
     <div class="week-heading">
         <h2>Week 8</h2>
-        <span class="week-label">Forms & Validation</span>
+        <span class="week-label">HTML Forms and Validation</span>
     </div>
-    <p class="description">Creating interactive forms and validating user input.</p>
-    <div class="highlights">
-        <span>HTML Forms</span><span>Input Fields</span><span>JavaScript Validation</span><span>Error Handling</span>
-    </div>
-    <div class="project-grid">
-        <a class="project-card" href="week8/index.html">
-            <strong>Week 8 Form Project</strong>
-            <p>Student registration and form validation practice.</p>
-            <small>Open Project ↗</small>
-        </a>
+    <p class="week-description">
+        Form creation, input validation, and interactive form exercises,
+        including Task 10 JavaScript validation.
+    </p>
+    <div class="tasks">
+        <a href="week8/task1.html">Task 1 <span>↗</span></a>
+        <a href="week8/task2.html">Task 2 <span>↗</span></a>
+        <a href="week8/task3.html">Task 3 <span>↗</span></a>
+        <a href="week8/task4.html">Task 4 <span>↗</span></a>
+        <a href="week8/task5.html">Task 5 <span>↗</span></a>
+        <a href="week8/task6.html">Task 6 <span>↗</span></a>
+        <a href="week8/task7.html">Task 7 <span>↗</span></a>
+        <a href="week8/task8.html">Task 8 <span>↗</span></a>
+        <a href="week8/task9.html">Task 9 <span>↗</span></a>
+        <a href="week8/task10.html">Task 10 – JS Form Validation <span>↗</span></a>
+        <a href="week8/task11.html">Task 11 <span>↗</span></a>
     </div>
     <a class="week-page" href="week8/index.html">Open Week 8 Task List →</a>
 </section>
 
-<!-- WEEK 9 PART 1 -->
-
-<section class="week reveal" id="week9">
+<section class="week" id="week9">
     <div class="week-heading">
-        <h2>Week 9 – Part 1</h2>
-        <span class="week-label">Accessibility</span>
+        <h2>Week 9 – Part 1: Accessibility</h2>
+        <span class="week-label">Accessibility Practice</span>
     </div>
-    <p class="description">
-        Learning to make websites accessible and easier to use for everyone.
-    </p>
-    <div class="highlights">
-        <span>Alt Text</span><span>Semantic HTML</span><span>Keyboard Navigation</span><span>Lighthouse</span>
-    </div>
+    <p class="week-description">Accessible HTML, semantic elements, keyboard navigation, and website accessibility testing.</p>
     <div class="project-grid">
-        <a class="project-card" href="week9%20part1/add%20alt%20text.html"><strong>01 · Add Alt Text</strong><p>Descriptive alternative text for images.</p><small>View Assignment ↗</small></a>
-        <a class="project-card" href="week9%20part1/fix%20div%20-button.html"><strong>02 · Fix Div and Button</strong><p>Accessible interactive elements.</p><small>View Assignment ↗</small></a>
-        <a class="project-card" href="week9%20part1/skip%20link.html"><strong>03 · Skip Link</strong><p>Keyboard-friendly page navigation.</p><small>View Assignment ↗</small></a>
-        <a class="project-card" href="week9%20part1/lighthouse%20audit.html"><strong>04 · Lighthouse Audit</strong><p>Accessibility testing and improvements.</p><small>View Assignment ↗</small></a>
-        <a class="project-card" href="week9%20part1/signup%20audit%20demo"><strong>05 · Signup Audit Demo</strong><p>Accessible signup form demonstration.</p><small>View Assignment ↗</small></a>
-        <a class="project-card" href="week9%20part1/Week_9-1_Accessibility_Report.pdf"><strong>Accessibility Report</strong><p>Week 9 Part 1 audit report.</p><small>View PDF ↗</small></a>
+        <a class="project-card" href="week9%20part1/add%20alt%20text.html"><strong>01 · Add Alt Text</strong><p>Improving image accessibility with descriptive alternative text.</p><small>View assignment ↗</small></a>
+        <a class="project-card" href="week9%20part1/fix%20div%20-button.html"><strong>02 · Fix Div and Button</strong><p>Using accessible interactive elements and button behavior.</p><small>View assignment ↗</small></a>
+        <a class="project-card" href="week9%20part1/skip%20link.html"><strong>03 · Skip Link</strong><p>Creating keyboard-friendly website navigation.</p><small>View assignment ↗</small></a>
+        <a class="project-card" href="week9%20part1/lighthouse%20audit.html"><strong>04 · Lighthouse Audit</strong><p>Checking website accessibility and performance.</p><small>View assignment ↗</small></a>
+        <a class="project-card" href="week9%20part1/signup%20audit%20demo"><strong>05 · Signup Audit Demo</strong><p>Demonstrating accessibility improvements in a signup form.</p><small>View assignment ↗</small></a>
+        <a class="project-card" href="week9%20part1/Week_9-1_Accessibility_Report.pdf"><strong>Accessibility Report</strong><p>My Week 9 Part 1 accessibility audit report.</p><small>View PDF ↗</small></a>
     </div>
 </section>
 
-<!-- WEEK 9 PART 2 -->
-
-<section class="week reveal" id="week9-part2">
+<section class="week" id="week9-part2">
     <div class="week-heading">
-        <h2>Week 9 – Part 2</h2>
-        <span class="week-label">Performance Optimization</span>
-    </div>
-    <p class="description">
-        Improving loading speed, optimizing images, and measuring website performance.
-    </p>
-    <div class="highlights">
-        <span>Performance</span><span>Defer</span><span>WebP Images</span><span>Lighthouse</span>
+        <h2>Week 9 – Part 2: Performance</h2>
+        <span class="week-label">Website Optimization</span>
     </div>
     <div class="project-grid">
-        <a class="project-card" href="week%209%20part2/add%20defer.html"><strong>01 · Add Defer</strong><p>Deferred JavaScript loading.</p><small>View Assignment ↗</small></a>
-        <a class="project-card" href="week%209%20part2/lighthouse%20fixes.html"><strong>02 · Lighthouse Fixes</strong><p>Performance improvement techniques.</p><small>View Assignment ↗</small></a>
-        <a class="project-card" href="week%209%20part2/lighthouse%20perfomance.html"><strong>03 · Lighthouse Audit</strong><p>Website performance evaluation.</p><small>View Assignment ↗</small></a>
-        <a class="project-card" href="week%209%20part2/lighthouse_performance_updated.html"><strong>04 · Updated Performance</strong><p>Updated performance optimization.</p><small>View Assignment ↗</small></a>
-        <a class="project-card" href="week%209%20part2/web%20p%20picture.html"><strong>05 · WebP Picture</strong><p>Responsive image formats and optimization.</p><small>View Assignment ↗</small></a>
+        <a class="project-card" href="week%209%20part2/add%20defer.html"><strong>01 · Add Defer</strong><p>Understanding deferred JavaScript loading.</p><small>View assignment ↗</small></a>
+        <a class="project-card" href="week%209%20part2/lighthouse%20fixes.html"><strong>02 · Lighthouse Fixes</strong><p>Applying website performance improvements.</p><small>View assignment ↗</small></a>
+        <a class="project-card" href="week%209%20part2/lighthouse%20perfomance.html"><strong>03 · Lighthouse Audit</strong><p>Reviewing performance results.</p><small>View assignment ↗</small></a>
+        <a class="project-card" href="week%209%20part2/lighthouse_performance_updated.html"><strong>04 · Updated Performance</strong><p>Viewing the updated optimization assignment.</p><small>View assignment ↗</small></a>
+        <a class="project-card" href="week%209%20part2/web%20p%20picture.html"><strong>05 · WebP Picture</strong><p>Comparing image formats using the picture element.</p><small>View assignment ↗</small></a>
     </div>
 </section>
 
-<!-- WEEK 10 -->
-
-<section class="week reveal" id="week10">
+<section class="week" id="week10">
     <div class="week-heading">
-        <h2>Week 10</h2>
-        <span class="week-label">Web Programming Exercises</span>
-    </div>
-    <p class="description">Applying programming concepts through practical exercises and webpage development.</p>
-    <div class="highlights">
-        <span>Practical Coding</span><span>Web Development</span><span>Programming Exercises</span>
+        <h2>Week 10 – Web Programming</h2>
+        <span class="week-label">Weekly Exercises</span>
     </div>
     <div class="project-grid">
-        <a class="project-card" href="week%2010/exercise1.html"><strong>Exercise 1</strong><p>Week 10 practical programming exercise.</p><small>View Exercise ↗</small></a>
-        <a class="project-card" href="week%2010/exercise%202.html"><strong>Exercise 2</strong><p>Week 10 practical programming exercise.</p><small>View Exercise ↗</small></a>
-        <a class="project-card" href="week%2010/exercise%203.html"><strong>Exercise 3</strong><p>Week 10 practical programming exercise.</p><small>View Exercise ↗</small></a>
-        <a class="project-card" href="week%2010/exercise%205.html"><strong>Exercise 5</strong><p>Week 10 practical programming exercise.</p><small>View Exercise ↗</small></a>
-        <a class="project-card" href="week%2010/exercise6.html"><strong>Exercise 6</strong><p>Week 10 practical programming exercise.</p><small>View Exercise ↗</small></a>
-        <a class="project-card" href="week%2010/portfolio%20imdex.html"><strong>Portfolio Exercise</strong><p>Additional portfolio practice.</p><small>View Exercise ↗</small></a>
+        <a class="project-card" href="week%2010/exercise1.html"><strong>Exercise 1</strong><p>Week 10 practical programming exercise.</p><small>View exercise ↗</small></a>
+        <a class="project-card" href="week%2010/exercise%202.html"><strong>Exercise 2</strong><p>Week 10 practical programming exercise.</p><small>View exercise ↗</small></a>
+        <a class="project-card" href="week%2010/exercise%203.html"><strong>Exercise 3</strong><p>Week 10 practical programming exercise.</p><small>View exercise ↗</small></a>
+        <a class="project-card" href="week%2010/exercise%205.html"><strong>Exercise 5</strong><p>Week 10 practical programming exercise.</p><small>View exercise ↗</small></a>
+        <a class="project-card" href="week%2010/exercise6.html"><strong>Exercise 6</strong><p>Week 10 practical programming exercise.</p><small>View exercise ↗</small></a>
+        <a class="project-card" href="week%2010/portfolio%20imdex.html"><strong>Portfolio Exercise</strong><p>My additional Week 10 portfolio practice page.</p><small>View exercise ↗</small></a>
     </div>
 </section>
 
 <!-- WEEK 11 -->
-
-<section class="week reveal" id="week11">
-    <div class="week-heading">
+<section class="week-section" id="week11">
+    <div class="section-heading">
+        <p class="section-label">REACT COMPONENTS</p>
         <h2>Week 11</h2>
-        <span class="week-label">React Components & Props</span>
-    </div>
-    <p class="description">
-        Learning component-based development, reusable UI elements,
-        props, and conditional rendering with React.
-    </p>
-    <div class="highlights">
-        <span>Components</span><span>Props</span><span>Reusable UI</span><span>Conditional Rendering</span>
+        <p>React components, props and conditional rendering.</p>
     </div>
 
     <div class="week-part">
-        <h3>Part 1 <span class="part-label">4 Projects</span></h3>
+        <h3>Week 11 · Part 1 <span>4 Projects</span></h3>
         <div class="project-grid">
-            <a class="project-card" href="week%2011/Greeting.html"><span class="project-number">01</span><strong>Greeting</strong><p>React greeting component.</p><small>View Project ↗</small></a>
-            <a class="project-card" href="week%2011/card.html"><span class="project-number">02</span><strong>Card Component</strong><p>Reusable card component.</p><small>View Project ↗</small></a>
-            <a class="project-card" href="week%2011/profile%20card.html"><span class="project-number">03</span><strong>Profile Card</strong><p>Profile information component.</p><small>View Project ↗</small></a>
-            <a class="project-card" href="week%2011/student%20list.html"><span class="project-number">04</span><strong>Student List</strong><p>Displaying student information.</p><small>View Project ↗</small></a>
+            <a class="project-card" href="week%2011/Greeting.html" target="_blank" rel="noopener">
+                <span class="project-number">01</span>
+                <h4>Greeting</h4>
+                <p>React greeting component</p>
+                <span class="project-link">View Project ↗</span>
+            </a>
+            <a class="project-card" href="week%2011/card.html" target="_blank" rel="noopener">
+                <span class="project-number">02</span>
+                <h4>Card Component</h4>
+                <p>Reusable card component</p>
+                <span class="project-link">View Project ↗</span>
+            </a>
+            <a class="project-card" href="week%2011/profile%20card.html" target="_blank" rel="noopener">
+                <span class="project-number">03</span>
+                <h4>Profile Card</h4>
+                <p>Profile card component</p>
+                <span class="project-link">View Project ↗</span>
+            </a>
+            <a class="project-card" href="week%2011/student%20list.html" target="_blank" rel="noopener">
+                <span class="project-number">04</span>
+                <h4>Student List</h4>
+                <p>Student information display</p>
+                <span class="project-link">View Project ↗</span>
+            </a>
         </div>
     </div>
 
     <div class="week-part">
-        <h3>Part 2 <span class="part-label">3 Projects</span></h3>
+        <h3>Week 11 · Part 2 <span>3 Projects</span></h3>
         <div class="project-grid">
-            <a class="project-card" href="week%2011/conditional%20rendering.html"><span class="project-number">05</span><strong>Conditional Rendering</strong><p>Rendering UI based on conditions.</p><small>View Project ↗</small></a>
-            <a class="project-card" href="week%2011/product%20card.html"><span class="project-number">06</span><strong>Product Card</strong><p>Product information component.</p><small>View Project ↗</small></a>
-            <a class="project-card" href="week%2011/usercard.html"><span class="project-number">07</span><strong>User Card</strong><p>User information card component.</p><small>View Project ↗</small></a>
+            <a class="project-card" href="week%2011/conditional%20rendering.html" target="_blank" rel="noopener">
+                <span class="project-number">05</span>
+                <h4>Conditional Rendering</h4>
+                <p>Rendering UI based on conditions</p>
+                <span class="project-link">View Project ↗</span>
+            </a>
+            <a class="project-card" href="week%2011/product%20card.html" target="_blank" rel="noopener">
+                <span class="project-number">06</span>
+                <h4>Product Card</h4>
+                <p>Product information component</p>
+                <span class="project-link">View Project ↗</span>
+            </a>
+            <a class="project-card" href="week%2011/usercard.html" target="_blank" rel="noopener">
+                <span class="project-number">07</span>
+                <h4>User Card</h4>
+                <p>User information card component</p>
+                <span class="project-link">View Project ↗</span>
+            </a>
         </div>
     </div>
 </section>
 
-
-<!-- WEEK 12 -->
 <section class="week" id="week12">
     <div class="week-heading">
-        <h2>Week 12 · React State & Effects</h2>
-        <span class="week-label">React Projects</span>
+        <h2>Week 12 – React State & Effects</h2>
+        <span class="week-label">Interactive React Projects</span>
     </div>
-
     <p class="week-description">
-        Two class projects covering React state, shopping cart interactions,
-        Weather API, useEffect, data fetching and cleanup.
+        This week includes two separate React projects: a shopping cart
+        practicing state and a weather dashboard practicing useEffect and API fetching.
     </p>
-
-    <!-- CLASS 1 -->
-    <div class="week-part">
-        <h3>Class 1 · Shopping Cart</h3>
-
-        <div class="project-grid">
-            <a class="project-card"
-               href="week12/index.html"
-               target="_blank" rel="noopener">
-                <span class="project-number">CLASS 1</span>
-                <strong>🛒 Shopping Cart</strong>
-                <p>
-                    React state practice with product selection,
-                    add and remove buttons, quantity controls,
-                    cart updates and live total calculation.
-                </p>
-                <small>Open Shopping Cart ↗</small>
-            </a>
-        </div>
+    <div class="project-grid">
+        <a class="project-card" href="week12/index.html" target="_blank" rel="noopener">
+            <strong>Week 12 · Class 1 – Shopping Cart</strong>
+            <p>Counter history, product selection, quantity controls, add/remove actions, and live total calculation.</p>
+            <small>Open Shopping Cart ↗</small>
+        </a>
+        <a class="project-card" href="week12%20monday%20clss/index.html" target="_blank" rel="noopener">
+            <strong>Week 12 · Class 2 – Weather Dashboard</strong>
+            <p>City and coordinate search, current weather, seven-day forecast, loading and error states, and geolocation.</p>
+            <small>Open Weather Dashboard ↗</small>
+        </a>
     </div>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Week 12 · Class 2 | Weather Dashboard</title>
-<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,#eaf6ff,#f7fbff 450px);font-family:'DM Sans',sans-serif;color:#18334b;min-height:100vh}
-button,input{font:inherit}
-button{cursor:pointer}
-.shell{max-width:1050px;margin:auto;padding:28px 20px 55px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.brand{font-weight:800;font-size:17px}
-.mark{display:inline-grid;place-items:center;background:white;border-radius:13px;width:40px;height:40px;margin-right:9px}
-.tag{background:white;border:1px solid #dcecf7;padding:8px 13px;border-radius:30px;color:#4e83a8;font-size:12px;font-weight:700}
-.hero{text-align:center;padding:20px 0 30px}
-.eyebrow{font-size:11px;letter-spacing:2px;color:#5a9ac6;font-weight:800}
-h1{font:800 clamp(34px,5vw,48px)/1.12 Manrope,sans-serif;letter-spacing:-1.5px;margin:12px 0}
-.hero p{color:#668096;line-height:1.6;max-width:570px;margin:auto}
-.panel{background:white;border:1px solid #e3eef6;border-radius:23px;box-shadow:0 16px 45px #265b8012;padding:22px;margin-bottom:20px}
-.mode-row{display:flex;gap:8px;margin-bottom:15px}
-.mode{background:#f7fbfe;border:1px solid #e3eef6;color:#668096;border-radius:11px;padding:9px 14px;font-weight:700}
-.mode.active{background:#e5f4ff;border-color:#b9def6;color:#2878ad}
-.search-row{display:flex;gap:10px;flex-wrap:wrap}
-input{min-width:0;flex:1;border:1px solid #dce9f2;border-radius:12px;padding:13px;outline:none;background:#fbfdff}
-input:focus{border-color:#76b8e2}
-.primary,.secondary{border:0;border-radius:12px;padding:12px 17px;font-weight:800}
-.primary{background:#3c8fc5;color:white}
-.secondary{background:#edf7fd;color:#347eaa;border:1px solid #d9edf9}
-.hint{font-size:12px;color:#8499a9;margin:11px 2px 0}
-.error{margin-top:12px;padding:12px;background:#fff1f0;color:#a64b47;border-radius:12px;font-size:13px}
-.weather-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.location{font:800 25px Manrope,sans-serif}
-.updated{font-size:12px;color:#8ba0af;margin-top:5px}
-.pill{background:#eff8fe;color:#4b8bb5;border-radius:30px;padding:8px 12px;font-size:12px;font-weight:800}
-.current{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;padding:25px 0 10px}
-.temp-wrap{display:flex;align-items:center;gap:16px}
-.weather-icon{font-size:65px}
-.temp{font:800 70px Manrope,sans-serif;letter-spacing:-4px}
-.temp small{font-size:23px;vertical-align:top;letter-spacing:0}
-.description{color:#668096;margin-top:5px}
-.feels{font-size:13px;color:#8197a7;margin-top:7px}
-.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.metric{background:#f5faff;border:1px solid #eaf2f8;border-radius:14px;padding:13px}
-.metric-label{font-size:11px;color:#8499a9;font-weight:700;text-transform:uppercase}
-.metric-value{font:800 20px Manrope,sans-serif;margin-top:6px}
-.section-title{font:800 19px Manrope,sans-serif;margin:0 0 15px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
-.day{background:#f7fbfe;border:1px solid #edf3f8;border-radius:15px;text-align:center;padding:13px 5px}
-.day-name{font-size:12px;color:#71899a;font-weight:700}
-.day-icon{font-size:25px;margin:10px 0}
-.day-desc{font-size:10px;color:#8298a8;min-height:24px}
-.day-temps{font-size:12px;font-weight:800;margin-top:8px}
-.day-temps span{color:#91a5b3;font-weight:600}
-.loading,.empty{text-align:center;color:#7891a3;padding:35px}
-.spinner{width:27px;height:27px;border:3px solid #dceef9;border-top-color:#438fc5;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.foot{text-align:center;color:#91a4b2;font-size:12px;line-height:1.8;padding:10px}
-.foot a{color:#4a91bd;font-weight:700;text-decoration:none}
-@media(max-width:700px){.shell{padding:18px 13px 40px}.current{grid-template-columns:1fr}.days{grid-template-columns:repeat(4,1fr)}.search-row input{flex-basis:100%}.search-row button{flex:1}.panel{padding:18px}}
-@media(max-width:390px){.days{grid-template-columns:repeat(2,1fr)}.temp{font-size:58px}}
+</section>
 
-/* React Effects practice demos */
-.effects-intro{margin:34px 0 16px;text-align:center}
-.effects-intro h2{font:800 27px Manrope,sans-serif;margin:8px 0;color:#234b68}
-.effects-intro p{color:#71899a;line-height:1.6}
-.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:22px}
-.demo-card{background:#fff;border:1px solid #e3eef6;border-radius:19px;padding:19px;box-shadow:0 10px 28px #265b800c;min-width:0}
-.demo-card h3{font:800 16px Manrope,sans-serif;margin:0 0 8px;color:#285b7b}
-.demo-card p{font-size:13px;color:#71899a;line-height:1.55}
-.demo-output{background:#f4f9fd;border:1px solid #e6f0f7;border-radius:12px;padding:12px;margin:12px 0;font-size:13px;min-height:48px}
-.demo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.demo-actions button{border:0;border-radius:10px;padding:9px 12px;font-weight:700;background:#eaf5fc;color:#347eaa}
-.demo-actions button.primary-demo{background:#3c8fc5;color:white}
-.demo-actions button:disabled{opacity:.5;cursor:not-allowed}
-.demo-small{font-size:11px;color:#8aa0af}
-.demo-list{padding-left:18px;font-size:13px;color:#5f7b90;line-height:1.8}
-.demo-input{width:100%;border:1px solid #dce9f2;border-radius:10px;padding:10px;margin:5px 0}
-@media(max-width:700px){.demo-grid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div id="root"></div>
-<script type="text/babel">
-const {useState,useEffect,useRef}=React;
-
-function weatherInfo(code,isDay=true){
- if(code===0)return {label:"Clear sky",icon:isDay?"☀️":"🌙"};
- if(code===1)return {label:"Mainly clear",icon:"🌤️"};
- if(code===2)return {label:"Partly cloudy",icon:"⛅"};
- if(code===3)return {label:"Overcast",icon:"☁️"};
- if([45,48].includes(code))return {label:"Foggy",icon:"🌫️"};
- if([51,53,55,56,57].includes(code))return {label:"Drizzle",icon:"🌦️"};
- if([61,63,65,66,67,80,81,82].includes(code))return {label:"Rain",icon:"🌧️"};
- if([71,73,75,77,85,86].includes(code))return {label:"Snow",icon:"❄️"};
- if([95,96,99].includes(code))return {label:"Thunderstorm",icon:"⛈️"};
- return {label:"Mixed conditions",icon:"🌥️"};
-}
-
-function EffectsPractice(){
- const [mountMessage,setMountMessage]=useState("Waiting for the effect to run…");
- const [mountCount,setMountCount]=useState(0);
- const [dependency,setDependency]=useState(0);
- const [clock,setClock]=useState(new Date());
- const [clockOn,setClockOn]=useState(true);
- const [abortStatus,setAbortStatus]=useState("Ready to start a request.");
- const [abortLoading,setAbortLoading]=useState(false);
- const abortRef=useRef(null);
- const [username,setUsername]=useState("octocat");
- const [userResult,setUserResult]=useState(null);
- const [userLoading,setUserLoading]=useState(false);
- const [raceQuery,setRaceQuery]=useState("first");
- const [raceResult,setRaceResult]=useState("");
- const [raceStatus,setRaceStatus]=useState("Try two requests quickly to see the latest-request-wins protection.");
- const raceId=useRef(0);
-
- useEffect(()=>{
-   setMountMessage("Effect ran after the component mounted.");
-   return ()=>console.log("Effect Syntax demo cleaned up.");
- },[]);
-
- useEffect(()=>{ setMountCount(n=>n+1); },[dependency]);
-
- useEffect(()=>{
-   const controller=new AbortController();
-   async function loadUser(){
-     setUserLoading(true); setUserResult(null);
-     try{
-       const response=await fetch("https://api.github.com/users/"+encodeURIComponent(username),{signal:controller.signal});
-       if(!response.ok)throw new Error("GitHub user not found.");
-       const data=await response.json();
-       setUserResult({name:data.name||data.login,login:data.login,followers:data.followers,avatar:data.avatar_url});
-     }catch(err){if(err.name!=="AbortError")setUserResult({error:err.message});}
-     finally{if(!controller.signal.aborted)setUserLoading(false);}
-   }
-   loadUser();
-   return ()=>controller.abort();
- },[username]);
-
- useEffect(()=>{
-   if(!clockOn)return;
-   const timer=setInterval(()=>setClock(new Date()),1000);
-   return ()=>clearInterval(timer);
- },[clockOn]);
-
- async function startAbortFetch(){
-   if(abortRef.current)abortRef.current.abort();
-   const controller=new AbortController(); abortRef.current=controller;
-   setAbortLoading(true); setAbortStatus("Loading a sample request…");
-   try{
-     const response=await fetch("https://jsonplaceholder.typicode.com/posts/1",{signal:controller.signal});
-     const data=await response.json();
-     setAbortStatus("Request completed: "+data.title);
-   }catch(err){if(err.name==="AbortError")setAbortStatus("Request cancelled with AbortController.");else setAbortStatus("Request failed: "+err.message);}
-   finally{if(!controller.signal.aborted)setAbortLoading(false);}
- }
- function cancelAbortFetch(){
-   if(abortRef.current){abortRef.current.abort();setAbortLoading(false);}
- }
-
- function runRaceRequest(){
-   const thisRequest=++raceId.current;
-   const query=raceQuery;
-   setRaceStatus("Request "+thisRequest+" started for “"+query+"”…");
-   const delay=query.toLowerCase()==="first"?1800:700;
-   setTimeout(()=>{
-     if(thisRequest===raceId.current){
-       setRaceResult("Latest result: "+query);
-       setRaceStatus("Request "+thisRequest+" finished and was accepted.");
-     }
-   },delay);
- }
-
- return <section>
-   <div className="effects-intro">
-     <div className="eyebrow">REACT · EFFECTS PRACTICE</div>
-     <h2>Six little useEffect labs</h2>
-     <p>Small interactive examples for mounting, dependencies, fetching, cleanup, cancellation and race conditions.</p>
-   </div>
-   <div className="demo-grid">
-     <article className="demo-card">
-       <h3>01 · Effect Syntax</h3>
-       <p>An effect with an empty dependency array runs after the first render. Its cleanup runs when the component is removed.</p>
-       <div className="demo-output">{mountMessage}</div>
-       <div className="demo-small">Mount count: {mountCount}</div>
-     </article>
-     <article className="demo-card">
-       <h3>02 · Three Dependency Patterns</h3>
-       <ul className="demo-list">
-         <li><b>[]</b> — runs after the first render only</li>
-         <li><b>[dependency]</b> — runs when that value changes</li>
-         <li><b>No array</b> — runs after every render</li>
-       </ul>
-       <div className="demo-output">Dependency effect ran: {mountCount} time(s)</div>
-       <div className="demo-actions"><button className="primary-demo" onClick={()=>setDependency(v=>v+1)}>Change dependency ({dependency})</button></div>
-       <p className="demo-small">This safe example demonstrates the dependency-array pattern without creating an endless render loop.</p>
-     </article>
-     <article className="demo-card">
-       <h3>03 · Fetch User Data</h3>
-       <p>Fetch a GitHub profile when the username changes. Previous requests are cancelled during cleanup.</p>
-       <input className="demo-input" value={username} onChange={e=>setUsername(e.target.value)} aria-label="GitHub username"/>
-       <div className="demo-output">
-         {userLoading?"Loading GitHub profile…":userResult?.error?userResult.error:userResult?<span><b>{userResult.name}</b> (@{userResult.login})<br/>Followers: {userResult.followers}</span>:"Enter a username."}
-       </div>
-     </article>
-     <article className="demo-card">
-       <h3>04 · Live Clock & Cleanup</h3>
-       <p>A timer updates the clock every second. The cleanup function clears the interval when the clock is paused or the component unmounts.</p>
-       <div className="demo-output" style={{font:"800 24px Manrope",textAlign:"center"}}>{clock.toLocaleTimeString()}</div>
-       <div className="demo-actions"><button className="primary-demo" onClick={()=>setClockOn(v=>!v)}>{clockOn?"Pause clock":"Resume clock"}</button></div>
-       <p className="demo-small">Timer status: {clockOn?"running":"paused"} · clearInterval() is used in cleanup.</p>
-     </article>
-     <article className="demo-card">
-       <h3>05 · AbortController</h3>
-       <p>Cancel a fetch request before it finishes. The AbortSignal is passed to fetch().</p>
-       <div className="demo-output">{abortStatus}</div>
-       <div className="demo-actions">
-         <button className="primary-demo" onClick={startAbortFetch} disabled={abortLoading}>Start request</button>
-         <button onClick={cancelAbortFetch} disabled={!abortLoading}>Cancel request</button>
-       </div>
-     </article>
-     <article className="demo-card">
-       <h3>06 · Race Condition Fix</h3>
-       <p>Start two requests quickly. A request ID ensures that only the newest request can update the result.</p>
-       <input className="demo-input" value={raceQuery} onChange={e=>setRaceQuery(e.target.value)} aria-label="Request label" placeholder="Enter a request label"/>
-       <div className="demo-actions"><button className="primary-demo" onClick={runRaceRequest}>Send request</button></div>
-       <div className="demo-output">{raceStatus}<br/><b>{raceResult}</b></div>
-       <p className="demo-small">Try “first” (slower), then quickly change the text and send another request.</p>
-     </article>
-   </div>
- </section>;
-}
-
-function App(){
- const [mode,setMode]=useState("city");
- const [city,setCity]=useState("Seongnam");
- const [lat,setLat]=useState("37.4500");
- const [lon,setLon]=useState("127.1288");
- const [coords,setCoords]=useState({latitude:37.45,longitude:127.1288,name:"Seongnam"});
- const [weather,setWeather]=useState(null);
- const [loading,setLoading]=useState(false);
- const [searching,setSearching]=useState(false);
- const [error,setError]=useState("");
- const geoController=useRef(null);
-
- useEffect(()=>{
-  if(!coords)return;
-  const controller=new AbortController();
-
-  async function loadWeather(){
-   setLoading(true);
-   setError("");
-   setWeather(null);
-   try{
-    const params=new URLSearchParams({
-     latitude:coords.latitude,
-     longitude:coords.longitude,
-     current:"temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m",
-     daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
-     timezone:"auto",
-     forecast_days:"7"
-    });
-    const response=await fetch("https://api.open-meteo.com/v1/forecast?"+params,{signal:controller.signal});
-    if(!response.ok){
-     if(response.status===429)throw new Error("Weather service is busy. Please try again shortly.");
-     throw new Error("Weather data could not be loaded. Please check the location.");
-    }
-    const data=await response.json();
-    if(data.error)throw new Error(data.reason||"Weather service error.");
-    setWeather(data);
-   }catch(err){
-    if(err.name!=="AbortError")setError(err.message||"Network error. Check your connection.");
-   }finally{
-    if(!controller.signal.aborted)setLoading(false);
-   }
-  }
-
-  loadWeather();
-  return ()=>controller.abort();
- },[coords]);
-
- async function searchCity(e){
-  e.preventDefault();
-  if(!city.trim()){setError("Please enter a city name.");return;}
-  if(geoController.current)geoController.current.abort();
-  const controller=new AbortController();
-  geoController.current=controller;
-  setSearching(true);
-  setError("");
-  try{
-   const url="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(city.trim())+"&count=1&language=en&format=json";
-   const response=await fetch(url,{signal:controller.signal});
-   if(!response.ok)throw new Error("City search failed. Try again.");
-   const data=await response.json();
-   if(!data.results||!data.results.length)throw new Error("City not found. Check the spelling.");
-   const place=data.results[0];
-   setCoords({
-    latitude:place.latitude,
-    longitude:place.longitude,
-    name:[place.name,place.admin1,place.country].filter(Boolean).join(", ")
-   });
-  }catch(err){
-   if(err.name!=="AbortError")setError(err.message||"Unable to search for city.");
-  }finally{
-   if(!controller.signal.aborted)setSearching(false);
-  }
- }
-
- function searchCoordinates(e){
-  e.preventDefault();
-  const a=Number(lat),b=Number(lon);
-  if(!lat.trim()||!lon.trim()||!Number.isFinite(a)||!Number.isFinite(b)||a < -90||a > 90||b < -180||b > 180){
-   setError("Enter valid latitude (-90 to 90) and longitude (-180 to 180).");
-   return;
-  }
-  setCoords({latitude:a,longitude:b,name:"Selected coordinates"});
-  setError("");
- }
-
- function useMyLocation(){
-  setError("");
-  if(!navigator.geolocation){
-   setError("Your browser does not support location detection.");
-   return;
-  }
-  navigator.geolocation.getCurrentPosition(
-   pos=>{
-    setCoords({latitude:pos.coords.latitude,longitude:pos.coords.longitude,name:"Your location"});
-    setLat(pos.coords.latitude.toFixed(4));
-    setLon(pos.coords.longitude.toFixed(4));
-   },
-   err=>setError(err.code===1?"Location permission denied. Enter a city or coordinates instead.":"Could not detect your location. Please try again."),
-   {enableHighAccuracy:false,timeout:10000}
-  );
- }
-
- const current=weather?.current;
- const daily=weather?.daily;
- const todayInfo=current?weatherInfo(current.weather_code,current.is_day===1):null;
-
- function dayName(date,index){
-  if(index===0)return "Today";
-  return new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"short"});
- }
-
- return <main className="shell">
-  <header className="top">
-   <div className="brand"><span className="mark">🌤️</span> little weather desk</div>
-   <span className="tag">WEEK 12 · CLASS 2</span>
-  </header>
-
-  <section className="hero">
-   <div className="eyebrow">REACT · USEEFFECT · API FETCHING</div>
-   <h1>A little forecast<br/>for your day.</h1>
-   <p>Choose a city or enter coordinates to see live weather and the forecast for the next seven days.</p>
-  </section>
-
-  <section className="panel">
-   <div className="mode-row">
-    <button className={"mode "+(mode==="city"?"active":"")} onClick={()=>{setMode("city");setError("");}}>City name</button>
-    <button className={"mode "+(mode==="coordinates"?"active":"")} onClick={()=>{setMode("coordinates");setError("");}}>Coordinates</button>
-   </div>
-
-   {mode==="city"?(
-    <form className="search-row" onSubmit={searchCity}>
-     <input value={city} onChange={e=>setCity(e.target.value)} placeholder="Enter a city, e.g. Seoul" aria-label="City name"/>
-     <button className="primary" disabled={searching}>{searching?"Searching…":"Search city ↗"}</button>
-     <button className="secondary" type="button" onClick={useMyLocation}>◎ Use my location</button>
-    </form>
-   ):(
-    <form className="search-row" onSubmit={searchCoordinates}>
-     <input value={lat} onChange={e=>setLat(e.target.value)} placeholder="Latitude" aria-label="Latitude"/>
-     <input value={lon} onChange={e=>setLon(e.target.value)} placeholder="Longitude" aria-label="Longitude"/>
-     <button className="primary">Get weather ↗</button>
-     <button className="secondary" type="button" onClick={useMyLocation}>◎ Use my location</button>
-    </form>
-   )}
-   <div className="hint">Powered by Open-Meteo · Free weather data, no API key needed.</div>
-   {error&&<div className="error" role="alert">☁️ {error}</div>}
-  </section>
-
-  {loading&&<section className="panel loading">
-   <div className="spinner"></div><strong>Looking at the sky…</strong>
-   <div style={{fontSize:13,marginTop:5}}>Fetching the latest forecast for {coords.name}.</div>
-  </section>}
-
-  {!loading&&!weather&&!error&&<section className="panel empty">Enter a location to see the forecast.</section>}
-
-  {!loading&&weather&&current&&<React.Fragment>
-   <section className="panel">
-    <div className="weather-head">
-     <div><div className="location">{coords.name}</div>
-      <div className="updated">Updated {new Date(current.time).toLocaleString([],{weekday:"short",hour:"2-digit",minute:"2-digit"})} · Local time</div>
-     </div>
-     <span className="pill">LIVE WEATHER</span>
+<section class="week" id="week13">
+    <div class="week-heading">
+        <h2>Week 13 – React Forms</h2>
+        <span class="week-label">Controlled Forms · Validation · Live Preview</span>
     </div>
-
-    <div className="current">
-     <div>
-      <div className="temp-wrap">
-       <span className="weather-icon">{todayInfo.icon}</span>
-       <div>
-        <div className="temp">{Math.round(current.temperature_2m)}<small>°C</small></div>
-        <div className="description">{todayInfo.label}</div>
-        <div className="feels">Feels like {Math.round(current.apparent_temperature)}°C</div>
-       </div>
-      </div>
-     </div>
-     <div className="metrics">
-      <div className="metric"><div className="metric-label">Wind speed</div><div className="metric-value">{Math.round(current.wind_speed_10m)} <small>km/h</small></div></div>
-      <div className="metric"><div className="metric-label">Humidity</div><div className="metric-value">{current.relative_humidity_2m}%</div></div>
-      <div className="metric"><div className="metric-label">Precipitation</div><div className="metric-value">{current.precipitation} <small>mm</small></div></div>
-      <div className="metric"><div className="metric-label">Today high / low</div><div className="metric-value">{Math.round(daily.temperature_2m_max[0])}° <small style={{color:"#91a5b3"}}>/ {Math.round(daily.temperature_2m_min[0])}°</small></div></div>
-     </div>
+    <p class="week-description">
+        Interactive React forms practice, including a student profile editor,
+        Study Guide Exercises 1–3, course feedback, controlled input patterns,
+        and a three-step registration wizard.
+    </p>
+    <div class="project-grid">
+        <a class="project-card" href="week13-interactive-forms-studio.html" target="_blank" rel="noopener">
+            <strong>Week 13 – Interactive Forms Studio</strong>
+            <p>Student Profile Editor, Study Guide, Course Feedback, Lecture Slides and Registration Wizard.</p>
+            <small>Open Week 13 Projects ↗</small>
+        </a>
     </div>
-   </section>
+</section>
 
-   <section className="panel">
-    <h2 className="section-title">The next 7 days <span style={{fontSize:12,color:"#91a5b3",fontWeight:500}}>· a little look ahead</span></h2>
-    <div className="days">
-     {daily.time.map((date,i)=>{
-      const info=weatherInfo(daily.weather_code[i]);
-      return <div className="day" key={date}>
-       <div className="day-name">{dayName(date,i)}</div>
-       <div className="day-icon">{info.icon}</div>
-       <div className="day-desc">{info.label}</div>
-       <div className="day-temps">{Math.round(daily.temperature_2m_max[i])}° <span>{Math.round(daily.temperature_2m_min[i])}°</span></div>
-      </div>;
-     })}
-    </div>
-   </section>
-  </React.Fragment>}
-
-  <EffectsPractice />
-
-  <footer className="foot">
-   Week 12 · Class 2 — React Effects &amp; useEffect<br/>
-   Weather data from <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>.<br/>
-   This page fetches new data whenever the selected location changes.
-  </footer>
- </main>;
-}
-
-ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
-</script>
-</body>
-</html>
-
-
-<!-- FINAL PROJECT -->
-
-<section class="week reveal" id="final-project">
+<section class="week" id="final-project">
     <div class="week-heading">
         <h2>Final Project</h2>
-        <span class="week-label">Final Web Programming Project</span>
-    </div>
-    <p class="description">
-        My final project, bringing together the knowledge and practical
-        skills developed throughout the Web Programming course.
-    </p>
-    <div class="highlights">
-        <span>Project Proposal</span><span>Planning</span><span>Web Development</span>
+        <span class="week-label">Web Programming Final Project</span>
     </div>
     <div class="project-grid">
-        <a class="project-card final-card" href="final%20project/index.html">
-            <span class="project-number">MAIN</span>
-            <strong>Final Project Home</strong>
-            <p>Explore the main page of my final project.</p>
-            <small>View Project ↗</small>
-        </a>
-        <a class="project-card final-card" href="final%20project/part1%20index.html">
-            <span class="project-number">PART 01</span>
-            <strong>Final Project – Part 1</strong>
-            <p>First part of my project proposal.</p>
-            <small>View Part 1 ↗</small>
-        </a>
-        <a class="project-card final-card" href="final%20project/part2%20index.html">
-            <span class="project-number">PART 02</span>
-            <strong>Final Project – Part 2</strong>
-            <p>Second part of my project proposal.</p>
-            <small>View Part 2 ↗</small>
-        </a>
+        <a class="project-card" href="final%20project/index.html"><strong>Project Home</strong><p>Open the main page of my final project.</p><small>View project ↗</small></a>
+        <a class="project-card" href="final%20project/part1%20index.html"><strong>Project Part 1</strong><p>View the first part of the project proposal.</p><small>View part 1 ↗</small></a>
+        <a class="project-card" href="final%20project/part2%20index.html"><strong>Project Part 2</strong><p>View the second part of the project proposal.</p><small>View part 2 ↗</small></a>
     </div>
 </section>
 
@@ -1260,45 +541,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
 
 <footer>
     <strong>Made with care by Shrestha Smriti ♡</strong>
-    <p>Computer Engineering | Gachon University</p>
-    <p>Web Programming · 2026</p>
+    <p>Web Programming | Gachon University</p>
     <p>Learning, creating, and improving one project at a time.</p>
+    <p>© 2026 My Learning Portfolio</p>
 </footer>
-
-<script>
-// Dark and light mode
-const themeBtn = document.getElementById('themeBtn');
-
-themeBtn.addEventListener('click', () => {
-    document.body.classList.toggle('dark');
-    themeBtn.textContent = document.body.classList.contains('dark')
-        ? '☀ Light Mode'
-        : '☾ Dark Mode';
-});
-
-// Scroll progress
-window.addEventListener('scroll', () => {
-    const total = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = total > 0
-        ? (window.scrollY / total) * 100
-        : 0;
-    document.getElementById('progress').style.width = progress + '%';
-});
-
-// Reveal sections when they enter the screen
-const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-        }
-    });
-}, {threshold:0.08});
-
-document.querySelectorAll('.reveal').forEach(section => {
-    revealObserver.observe(section);
-});
-</script>
 
 </body>
 </html>
