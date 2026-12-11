@@ -1,0 +1,13 @@
+{
+  "name": "smriti-week14-nodejs",
+  "version": "1.0.0",
+  "description": "Week 14 Friday Node.js assignment - Gachon University Web Programming",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "hello": "node 01-hello.js",
+    "practice": "node practice/exercise-1-cli.js"
+  },
+  "engines": { "node": ">=18" }
+}
