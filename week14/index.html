@@ -37,15 +37,13 @@
     .feature .emoji{font-size:25px}.feature h3{font-size:17px;margin:13px 0 6px}.feature p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
     .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:35px 0 22px}
     .section-head p{margin:0;color:var(--muted);font-size:14px}
-    .filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
-    .filter{border:1px solid var(--line);background:#fff;color:#71809a;padding:9px 17px;border-radius:25px;cursor:pointer;font-weight:600}
-    .filter.active{background:#648bd0;color:#fff;border-color:#648bd0}
     .repo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
-    .repo-card{display:flex;flex-direction:column;min-height:220px}
+    .repo-card{display:flex;flex-direction:column;min-height:205px;transition:.2s}
+    .repo-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #496a9912;border-color:#cbdcf7}
     .repo-card h3{font-size:18px;margin:0 0 9px;overflow-wrap:anywhere}
     .repo-card p{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 15px}
     .repo-meta{display:flex;gap:15px;flex-wrap:wrap;color:#71809a;font-size:12px;margin-top:auto;padding-top:15px}
-    .repo-actions{display:flex;gap:15px;margin-top:15px;font-size:13px;font-weight:700;color:#527fc9}
+    .repo-actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px;font-size:13px;font-weight:700;color:#527fc9}
     .tag{display:inline-block;background:#edf4ff;color:#587dbb;border-radius:20px;padding:5px 9px;font-size:11px;margin:3px}
     .status{padding:35px;text-align:center;background:white;border:1px solid var(--line);border-radius:16px;color:var(--muted);margin:20px 0}
     .error{color:#a64d59;background:#fff5f5;border:1px solid #f3dada;padding:18px;border-radius:12px}
@@ -72,6 +70,8 @@
     const {useState,useEffect} = React;
     const USER = "smritishrestha52-a";
     const API = "https://api.github.com";
+    const REPO = "webmain";
+    const PAGES = `https://${USER}.github.io/${REPO}`;
 
     function useFetch(url) {
       const [data,setData] = useState(null);
@@ -83,18 +83,29 @@
         const controller = new AbortController();
         setLoading(true);
         setError("");
-        fetch(url,{signal:controller.signal,headers:{"Accept":"application/vnd.github+json"}})
+
+        fetch(url,{
+          signal:controller.signal,
+          headers:{"Accept":"application/vnd.github+json"}
+        })
           .then(async response => {
             if (!response.ok) {
-              if (response.status === 403) throw new Error("GitHub API rate limit reached. Please wait a little and refresh.");
-              if (response.status === 404) throw new Error("The requested GitHub information could not be found.");
+              if (response.status === 403) throw new Error("GitHub API rate limit reached. Please wait and refresh.");
+              if (response.status === 404) throw new Error("GitHub information could not be found.");
               throw new Error("GitHub API error: " + response.status);
             }
             return response.json();
           })
-          .then(result => {if(!controller.signal.aborted)setData(result);})
-          .catch(err => {if(err.name !== "AbortError" && !controller.signal.aborted)setError(err.message);})
-          .finally(() => {if(!controller.signal.aborted)setLoading(false);});
+          .then(result => {
+            if(!controller.signal.aborted) setData(result);
+          })
+          .catch(err => {
+            if(err.name !== "AbortError" && !controller.signal.aborted) setError(err.message);
+          })
+          .finally(() => {
+            if(!controller.signal.aborted) setLoading(false);
+          });
+
         return () => controller.abort();
       },[url]);
 
@@ -127,7 +138,7 @@
           <div>
             <div className="eyebrow">WEB PROGRAMMING · WEEK 14</div>
             <h1>Explore my GitHub journey.</h1>
-            <p>A personal portfolio powered by the GitHub REST API. Discover my projects, explore the code, and learn more about my development journey.</p>
+            <p>A personal portfolio powered by the GitHub REST API. Discover my weekly assignments, explore my code, and learn more about my development journey.</p>
             <a className="button" href="#/projects">Explore Projects →</a>
             <a className="button secondary" href="#/about" style={{marginLeft:10}}>About Me</a>
           </div>
@@ -137,48 +148,71 @@
             <small>Computer Engineering Student</small>
           </div>
         </section>
+
         <div className="features">
-          <div className="feature"><div className="emoji">📁</div><h3>GitHub Projects</h3><p>Explore my latest public repositories and development work.</p></div>
-          <div className="feature"><div className="emoji">🔎</div><h3>Live API Data</h3><p>Repository information is retrieved directly from GitHub.</p></div>
-          <div className="feature"><div className="emoji">✨</div><h3>Project Details</h3><p>Discover repository information and recent commit history.</p></div>
+          <div className="feature"><div className="emoji">📁</div><h3>Weekly Projects</h3><p>Explore my web programming assignments from different weeks.</p></div>
+          <div className="feature"><div className="emoji">🔎</div><h3>Live API Data</h3><p>Weekly folders are retrieved directly from my GitHub repository.</p></div>
+          <div className="feature"><div className="emoji">✨</div><h3>Learning Journey</h3><p>Discover my progress and development work throughout the course.</p></div>
         </div>
       </>;
     }
 
+    function formatWeek(folder) {
+      const value = folder.replace(/^week[-_]?/i,"").replace(/[-_]/g,".");
+      const parts = value.split(".");
+      if(parts.length > 1) return `Week ${parts[0]}-${parts.slice(1).join("-")}`;
+      return `Week ${value}`;
+    }
+
     function Projects() {
-      const {data:repos,loading,error} = useFetch(`${API}/users/${USER}/repos?sort=updated&per_page=10`);
-      const [filter,setFilter] = useState("All");
-      const filtered = (repos || []).filter(repo => filter==="All" || repo.language===filter);
+      const {data:folders,loading,error} = useFetch(`${API}/repos/${USER}/${REPO}/contents/`);
+
+      const weeklyFolders = (folders || [])
+        .filter(item => item.type === "dir" && /^week[-_]?\d+/i.test(item.name))
+        .sort((a,b) => {
+          const getNumbers = name => (name.match(/\d+/g) || []).map(Number);
+          const x = getNumbers(a.name);
+          const y = getNumbers(b.name);
+          for(let i=0;i<Math.max(x.length,y.length);i++){
+            const diff = (x[i] || 0) - (y[i] || 0);
+            if(diff !== 0) return diff;
+          }
+          return a.name.localeCompare(b.name);
+        });
 
       return <>
         <div className="section-head">
-          <div><div className="eyebrow">MY WORK</div><h2>GitHub Projects</h2><p>My 10 most recently updated public repositories.</p></div>
+          <div>
+            <div className="eyebrow">MY WORK</div>
+            <h2>Weekly Projects</h2>
+            <p>My web programming assignments stored in the webmain repository.</p>
+          </div>
           <span className="pill">LIVE GITHUB DATA</span>
         </div>
-        <div className="filters">
-          {["All","JavaScript","CSS","Python"].map(item =>
-            <button key={item} className={"filter "+(filter===item?"active":"")} onClick={()=>setFilter(item)}>{item}</button>
-          )}
-        </div>
+
         {loading && <Loading/>}
         {error && <ErrorBox message={error}/>}
-        {!loading && !error && filtered.length===0 && <div className="status">No repositories found for this language.</div>}
+        {!loading && !error && weeklyFolders.length === 0 &&
+          <div className="status">No weekly folders were found in the webmain repository.</div>
+        }
+
         <div className="repo-grid">
-          {filtered.map(repo => <article className="repo-card" key={repo.id}>
-            <h3>📂 <a href={`#/projects/${encodeURIComponent(repo.name)}`}>{repo.name}</a></h3>
-            <p>{repo.description || "No description provided for this repository."}</p>
-            <div>{(repo.topics || []).slice(0,4).map(topic=><span className="tag" key={topic}>{topic}</span>)}</div>
-            <div className="repo-meta">
-              <span>● {repo.language || "Not specified"}</span>
-              <span>⭐ {repo.stargazers_count}</span>
-              <span>⑂ {repo.forks_count}</span>
-            </div>
-            <div className="repo-actions">
-              <a href={`#/projects/${encodeURIComponent(repo.name)}`}>View Details →</a>
-              <a href={repo.html_url} target="_blank" rel="noreferrer">GitHub ↗</a>
-              {repo.homepage && <a href={repo.homepage} target="_blank" rel="noreferrer">Live Demo ↗</a>}
-            </div>
-          </article>)}
+          {weeklyFolders.map(folder => {
+            const title = formatWeek(folder.name);
+            const liveUrl = `${PAGES}/${folder.name}/`;
+            return <article className="repo-card" key={folder.name}>
+              <h3>📘 {title}</h3>
+              <p>Web Programming assignment and practical work for {title}.</p>
+              <div className="repo-meta">
+                <span>📂 {folder.name}</span>
+                <span>GitHub folder</span>
+              </div>
+              <div className="repo-actions">
+                <a href={liveUrl} target="_blank" rel="noreferrer">Open Live Page →</a>
+                <a href={folder.html_url} target="_blank" rel="noreferrer">View Code ↗</a>
+              </div>
+            </article>;
+          })}
         </div>
       </>;
     }
@@ -207,14 +241,14 @@
             <p className="muted">Last updated: {new Date(repo.updated_at).toLocaleDateString()}</p>
             <div>{(repo.topics||[]).map(topic=><span className="tag" key={topic}>{topic}</span>)}</div>
             <a className="button" href={repo.html_url} target="_blank" rel="noreferrer">Open on GitHub ↗</a>
-            {repo.homepage && <a className="button secondary" href={repo.homepage} target="_blank" rel="noreferrer" style={{marginLeft:10}}>Live Demo ↗</a>}
           </section>
+
           <section className="panel" style={{marginTop:20}}>
             <h2>Recent Commits</h2>
             {commitsLoading && <Loading/>}
             {commitsError && <ErrorBox message={commitsError}/>}
             {!commitsLoading && !commitsError && (!commits || commits.length===0) && <p className="muted">No commits available.</p>}
-            {(commits||[]).map((commit,index)=><div className="commit" key={commit.sha}>
+            {(commits||[]).map(commit=><div className="commit" key={commit.sha}>
               <strong>{commit.commit.message.split("\n")[0]}</strong>
               <small>{commit.commit.author?.name || "Unknown author"} · {commit.commit.author?.date ? new Date(commit.commit.author.date).toLocaleDateString() : "Date unavailable"}</small>
             </div>)}
@@ -225,10 +259,19 @@
 
     function About() {
       const {data:user,loading,error} = useFetch(`${API}/users/${USER}`);
+
       return <>
-        <div className="section-head"><div><div className="eyebrow">GET TO KNOW ME</div><h2>About Me</h2><p>A little introduction and my GitHub profile.</p></div></div>
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">GET TO KNOW ME</div>
+            <h2>About Me</h2>
+            <p>A little introduction and my GitHub profile.</p>
+          </div>
+        </div>
+
         {loading && <Loading/>}
         {error && <ErrorBox message={error}/>}
+
         {user && <section className="panel profile">
           <img className="avatar" src={user.avatar_url} alt="GitHub profile avatar"/>
           <div>
@@ -244,6 +287,7 @@
             <a className="button" href={user.html_url} target="_blank" rel="noreferrer">Visit GitHub Profile ↗</a>
           </div>
         </section>}
+
         <section className="panel" style={{marginTop:20}}>
           <h2>My Learning Journey</h2>
           <p className="muted">As a Computer Engineering student at Gachon University, I am developing my skills in programming, web technologies, and creative problem-solving. This portfolio brings together my GitHub work and learning progress.</p>
@@ -253,6 +297,7 @@
 
     function App() {
       const [route,setRoute] = useState(window.location.hash || "#/");
+
       useEffect(() => {
         const update = () => setRoute(window.location.hash || "#/");
         window.addEventListener("hashchange",update);
