@@ -1,114 +1,721 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#eaf4ff">
-<title>Week 14 · API Integration with React</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-<style>
-:root{--ink:#19324d;--muted:#687f98;--blue:#397fc5;--pale:#eaf4ff;--line:#dce9f5;--white:#fff;--shadow:0 12px 34px #244d7410}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f5faff,#eaf4ff 55%,#f8fbff);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit}.shell{max-width:1120px;margin:auto;padding:28px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:34px}.brand{font:800 20px Manrope}.brand span{color:var(--blue)}.back{color:var(--blue);text-decoration:none;font-weight:700}.hero{padding:38px;border:1px solid var(--line);border-radius:26px;background:#ffffffd9;box-shadow:var(--shadow)}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:800}.hero h1{font:800 clamp(30px,5vw,48px) Manrope;margin:12px 0}.hero p{color:var(--muted);max-width:720px;line-height:1.7}.nav{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.nav a,.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 15px;border-radius:12px;text-decoration:none;font-weight:700;cursor:pointer}.nav a.active,.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:18px;box-shadow:var(--shadow)}h2{font:800 25px Manrope;margin:0 0 8px}h3{font:800 17px Manrope}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px;margin-top:18px}.card{border:1px solid var(--line);border-radius:17px;padding:18px;background:#fbfdff}.card h3{margin:0 0 8px;overflow-wrap:anywhere}.stats{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 0}.tag{display:inline-block;background:var(--pale);color:#2869a7;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700;margin:3px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;min-width:210px;flex:1}.avatar{width:82px;height:82px;border-radius:50%;border:4px solid var(--pale)}.profile{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.status{padding:13px;border-radius:12px;background:#f2f8ff;color:var(--muted);margin:14px 0}.error{background:#fff2f1;color:#a53b35}.success{background:#effaf3;color:#28754b}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#142b42;color:#e6f3ff;padding:16px;border-radius:14px;line-height:1.55;font-size:13px}.exercise{border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.footer{text-align:center;color:var(--muted);padding:30px;font-size:13px}.small{font-size:13px}.commit{border-left:3px solid #b8d7f4;padding:8px 12px;margin:10px 0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.filters button{padding:8px 12px;border:1px solid var(--line);border-radius:20px;background:#fff;cursor:pointer}.filters button.selected{background:#dceeff;color:#205f9d;border-color:#a9cdee}button:disabled{opacity:.5;cursor:wait}
-@media(max-width:600px){.shell{padding:16px 13px 40px}.hero{padding:24px}.panel{padding:18px}.top{align-items:flex-start}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eaf4ff" />
+  <title>Week 14 | API Integration with React</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      --blue: #5795d1;
+      --blue-dark: #28679f;
+      --blue-light: #eaf4ff;
+      --ink: #26384b;
+      --muted: #718096;
+      --border: #dce8f3;
+      --white: #fff;
+      --shadow: 0 8px 28px rgba(49, 91, 132, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f5f9fd;
+      color: var(--ink);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: var(--blue-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button, input, select, textarea { font: inherit; }
+
+    .topbar {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 17px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; letter-spacing: 2px; }
+    .topbar a { font-weight: 600; }
+
+    .hero {
+      background: linear-gradient(135deg, #e5f2ff, #f7fbff);
+      padding: 65px 7% 45px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--blue-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    h1 { font-size: clamp(32px, 5vw, 49px); margin: 10px 0; }
+    h2 { margin: 0 0 10px; font-size: 25px; }
+    h3 { margin: 0 0 8px; }
+    .hero p { max-width: 720px; margin: 12px auto; color: #5e7186; }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .nav button, .btn, .filters button {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      background: white;
+      color: var(--blue-dark);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button:hover, .btn:hover { transform: translateY(-1px); }
+    .nav button.active, .btn.primary, .filters button.selected {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue);
+    }
+
+    main { width: min(1100px, 90%); margin: 32px auto 65px; }
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 25px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #fff;
+      min-width: 0;
+    }
+
+    .card p { overflow-wrap: anywhere; }
+    .tag {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 4px 5px 4px 0;
+    }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
+    .status {
+      background: #f1f7fd;
+      padding: 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    .error { background: #fff0f0; color: #a33; }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--blue-light);
+    }
+
+    .stats { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 12px; }
+    .stats strong { display: block; font-size: 20px; }
+    .repo-meta { font-size: 13px; color: var(--muted); margin: 12px 0; }
+    .actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+    .actions button { cursor: pointer; }
+    .input {
+      width: 100%;
+      max-width: 450px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      outline-color: var(--blue);
+      background: white;
+    }
+
+    .exercise {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 18px;
+      margin-top: 15px;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #f1f6fb;
+      color: #29425c;
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media(max-width:600px) {
+      .hero { padding: 45px 5% 35px; }
+      main { width: 94%; }
+      .panel { padding: 18px; }
+    }
+  </style>
 </head>
-<body><div id="root"></div>
-<script type="text/babel">
-const {useState,useEffect}=React;
-const USER="smritishrestha52-a";
-function useFetch(url){
- const [data,setData]=useState(null),[loading,setLoading]=useState(!!url),[error,setError]=useState("");
- useEffect(()=>{if(!url){setLoading(false);return}
-  const ctrl=new AbortController();setLoading(true);setError("");
-  fetch(url,{signal:ctrl.signal,headers:{Accept:"application/vnd.github+json"}})
-   .then(async res=>{if(!res.ok){let msg=`HTTP ${res.status} ${res.statusText}`;try{const b=await res.json();if(b.message)msg+=`: ${b.message}`}catch{}throw new Error(msg)}return res.json()})
-   .then(d=>{setData(d);setLoading(false)})
-   .catch(e=>{if(e.name!=="AbortError"){setError(e.message);setLoading(false)}});
-  return ()=>ctrl.abort();
- },[url]);
- return {data,loading,error};
-}
-function App(){
- const [route,setRoute]=useState(location.hash.replace("#/","")||"task1");
- useEffect(()=>{const fn=()=>setRoute(location.hash.replace("#/","")||"task1");window.addEventListener("hashchange",fn);return()=>window.removeEventListener("hashchange",fn)},[]);
- const go=(r)=>{location.hash="/"+r};
- return <div className="shell">
-  <div className="top"><div className="brand">SS<span>.</span> WEB PROGRAMMING</div><a className="back" href="../index.html">← Main portfolio</a></div>
-  <header className="hero"><div className="eyebrow">WEEK 14 · MONDAY · K0126_002</div><h1>API Integration with React</h1><p>Connecting your app to the real world. This project demonstrates REST API requests, reliable data fetching, reusable hooks, GitHub integration, repository routing and error handling.</p>
-   <div className="nav">{[["task1","Task 1 · GitHub Portfolio"],["task2","Task 2 · Repo Explorer"],["task3","Task 3 · Fetch Exercises"]].map(([r,t])=><a key={r} href={"#/"+r} className={route.startsWith(r)?"active":""}>{t}</a>)}</div>
+
+<body>
+  <header class="topbar">
+    <div class="brand">SS. WEB PROGRAMMING</div>
+    <a href="../index.html">← Main portfolio</a>
   </header>
-  {route.startsWith("task1")?<Portfolio/>:route.startsWith("task2")?<Explorer/>:<Exercises/>}
-  <div className="footer">Smriti Shrestha · Computer Engineering · Gachon University<br/>Week 14 · API Integration with React</div>
- </div>
-}
-function RepoCards({repos,onOpen}){
- if(!repos?.length)return <div className="status">No repositories match this filter.</div>;
- return <div className="grid">{repos.map(r=><article className="card" key={r.id}>
-  <h3>{r.name}</h3><p className="muted small">{r.description||"No description provided."}</p>
-  <div className="stats"><span>★ {r.stargazers_count}</span><span>⑂ {r.forks_count}</span><span>{r.language||"Not specified"}</span></div>
-  {(r.topics||[]).slice(0,4).map(t=><span className="tag" key={t}>{t}</span>)}
-  <div className="row" style={{marginTop:14}}><button className="btn primary" onClick={()=>onOpen(r.name)}>Details</button><a className="btn" target="_blank" rel="noreferrer" href={r.html_url}>GitHub ↗</a>{r.homepage&&<a className="btn" target="_blank" rel="noreferrer" href={r.homepage}>Live ↗</a>}</div>
- </article>)}</div>
-}
-function Profile({username}){const {data:user,loading,error}=useFetch(`https://api.github.com/users/${encodeURIComponent(username)}`);
- if(loading)return <div className="status">Loading GitHub profile…</div>;if(error)return <div className="status error">{error}</div>;if(!user)return null;
- return <div className="panel"><div className="profile"><img className="avatar" src={user.avatar_url} alt="GitHub avatar"/><div><h2>{user.name||user.login}</h2><p className="muted">@{user.login} · {user.location||"Location not listed"}</p><p>{user.bio||"No public bio."}</p></div></div><div className="stats"><span>Followers: {user.followers}</span><span>Following: {user.following}</span><span>Public repos: {user.public_repos}</span></div><a className="btn" href={user.html_url} target="_blank" rel="noreferrer">View GitHub profile ↗</a></div>
-}
-function RepoDetail({username,name,onBack}){const {data:repo,loading,error}=useFetch(`https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(name)}`);
- const {data:commits,loading:cl,error:ce}=useFetch(`https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(name)}/commits?per_page=5`);
- if(loading)return <div className="status">Loading repository details…</div>;if(error)return <div className="status error">{error}</div>;
- return <section className="panel"><button className="btn" onClick={onBack}>← Back to repositories</button><h2 style={{marginTop:16}}>{repo.full_name}</h2><p className="muted">{repo.description||"No description provided."}</p><div className="stats"><span>★ {repo.stargazers_count} stars</span><span>⑂ {repo.forks_count} forks</span><span>{repo.language||"No language listed"}</span><span>Open issues: {repo.open_issues_count}</span></div><p><a href={repo.html_url} target="_blank" rel="noreferrer">Open repository on GitHub ↗</a></p><h3>Latest five commits</h3>{cl?<p className="muted">Loading commits…</p>:ce?<p className="muted">{ce}</p>:commits?.map(c=><div className="commit" key={c.sha}><strong>{c.commit.message.split("\\n")[0]}</strong><div className="muted small">{c.commit.author?.name||"Unknown"} · {c.sha.slice(0,7)}</div></div>)}</section>
-}
-function Portfolio(){const [filter,setFilter]=useState("All"),[selected,setSelected]=useState("");const {data:repos,loading,error}=useFetch(`https://api.github.com/users/${USER}/repos?sort=updated&per_page=10`);
- const shown=(repos||[]).filter(r=>filter==="All"||(r.language||"").toLowerCase()===filter.toLowerCase());
- return <><section className="panel"><div className="eyebrow">TASK 1 · HOMEWORK</div><h2>GitHub-Powered Portfolio</h2><p className="muted">Live data from my public GitHub account. Updated repositories, language filtering, project details and recent commits.</p><Profile username={USER}/></section>
- {selected?<RepoDetail username={USER} name={selected} onBack={()=>setSelected("")}/>:<section className="panel"><div className="row" style={{justifyContent:"space-between"}}><div><h2>My latest repositories</h2><p className="muted small">Showing up to 10 recently updated public repositories.</p></div><span className="tag">{repos?.length||0} loaded</span></div>
- <div className="filters">{["All","JavaScript","CSS","Python"].map(x=><button className={filter===x?"selected":""} onClick={()=>setFilter(x)} key={x}>{x}</button>)}</div>
- {loading?<div className="status">Fetching repositories from GitHub…</div>:error?<div className="status error">{error}</div>:<RepoCards repos={shown} onOpen={setSelected}/>}</section>}
- </>}
-function Explorer(){const [input,setInput]=useState("octocat"),[user,setUser]=useState("octocat"),[filter,setFilter]=useState("All"),[selected,setSelected]=useState("");
- const {data:repos,loading,error}=useFetch(user?`https://api.github.com/users/${encodeURIComponent(user)}/repos?sort=updated&per_page=100`:"");
- const submit=e=>{e.preventDefault();setSelected("");setFilter("All");setUser(input.trim())};
- const shown=(repos||[]).filter(r=>filter==="All"||(r.language||"").toLowerCase()===filter.toLowerCase());
- return <section className="panel"><div className="eyebrow">TASK 2 · PRACTICE</div><h2>GitHub Repository Explorer</h2><p className="muted">Search any public GitHub username. Inspect repository names, descriptions, stars, languages and last update date.</p>
- <form className="row" onSubmit={submit}><input className="field" value={input} onChange={e=>setInput(e.target.value)} placeholder="Enter GitHub username" aria-label="GitHub username"/><button className="btn primary" disabled={!input.trim()||loading}>Search user</button></form>
- {loading?<div className="status">Loading repositories for @{user}…</div>:error?<div className="status error">Could not load @{user}: {error}. Check the username or try again later.</div>:repos&&<><div className="stats"><span>@{user}</span><span>{repos.length} public repositories returned</span></div>{selected?<RepoDetail username={user} name={selected} onBack={()=>setSelected("")}/>:<><div className="filters">{["All","JavaScript","CSS","Python"].map(x=><button className={filter===x?"selected":""} onClick={()=>setFilter(x)} key={x}>{x}</button>)}</div><div className="grid">{shown.map(r=><article className="card" key={r.id}><h3>{r.name}</h3><p className="muted small">{r.description||"No description."}</p><div className="stats"><span>★ {r.stargazers_count}</span><span>{r.language||"No language"}</span><span>Updated {new Date(r.updated_at).toLocaleDateString()}</span></div><button className="btn primary" onClick={()=>setSelected(r.name)}>View details</button> <a className="btn" href={r.html_url} target="_blank" rel="noreferrer">GitHub ↗</a></article>)}</div>{shown.length===0&&<div className="status">No repositories found for this language.</div>}</>}</>}
- </section>
-}
-function Exercises(){const [result,setResult]=useState({});const run=async(id,fn)=>{setResult(p=>({...p,[id]:"Running…"}));try{const v=await fn();setResult(p=>({...p,[id]:typeof v==="string"?v:JSON.stringify(v,null,2)}))}catch(e){setResult(p=>({...p,[id]:"Error: "+e.message}))}};
- return <section className="panel"><div className="eyebrow">TASK 3 · STUDY GUIDE</div><h2>Fetch API Exercises 1–4</h2><p className="muted">Small runnable demonstrations of asynchronous effects, JSON responses, parsing and HTTP response validation.</p>
- <div className="exercise"><h3>Exercise 1 · Async useEffect pattern</h3><p className="muted small">React effects themselves should not be async. Define an async function inside the effect, call it, and abort stale requests during cleanup.</p><pre>{`useEffect(() => {
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const USER = "smritishrestha52-a";
+
+    function useFetch(url) {
+      const [data, setData] = useState(null);
+      const [loading, setLoading] = useState(true);
+      const [error, setError] = useState("");
+
+      useEffect(() => {
+        if (!url) return;
+
+        const controller = new AbortController();
+
+        async function load() {
+          setLoading(true);
+          setError("");
+          setData(null);
+
+          try {
+            const response = await fetch(url, {
+              signal: controller.signal,
+              headers: { Accept: "application/vnd.github+json" }
+            });
+
+            const contentType = response.headers.get("content-type") || "";
+
+            if (!response.ok) {
+              throw new Error(
+                response.status === 404
+                  ? "The requested resource was not found."
+                  : `Request failed: ${response.status} ${response.statusText}`
+              );
+            }
+
+            if (!contentType.includes("application/json")) {
+              throw new Error("The server did not return JSON data.");
+            }
+
+            const result = await response.json();
+            setData(result);
+          } catch (err) {
+            if (err.name !== "AbortError") setError(err.message);
+          } finally {
+            if (!controller.signal.aborted) setLoading(false);
+          }
+        }
+
+        load();
+        return () => controller.abort();
+      }, [url]);
+
+      return { data, loading, error };
+    }
+
+    function Profile() {
+      const { data, loading, error } = useFetch(
+        `https://api.github.com/users/${USER}`
+      );
+
+      if (loading) return <div className="status">Loading GitHub profile...</div>;
+      if (error) return <div className="status error">{error}</div>;
+      if (!data) return null;
+
+      return (
+        <div className="profile">
+          <img className="avatar" src={data.avatar_url} alt="GitHub avatar" />
+          <div>
+            <h2>{data.name || data.login}</h2>
+            <div className="muted">@{data.login} · {data.location || "Location not listed"}</div>
+            <p>{data.bio || "No public bio."}</p>
+            <div className="stats">
+              <div><strong>{data.public_repos}</strong><span className="small muted">Repositories</span></div>
+              <div><strong>{data.followers}</strong><span className="small muted">Followers</span></div>
+              <div><strong>{data.following}</strong><span className="small muted">Following</span></div>
+            </div>
+            <p><a href={data.html_url} target="_blank" rel="noreferrer">View GitHub profile ↗</a></p>
+          </div>
+        </div>
+      );
+    }
+
+    function RepoCard({ repo, onDetails }) {
+      return (
+        <article className="card">
+          <h3>{repo.name}</h3>
+          <p className="muted small">{repo.description || "No description provided."}</p>
+          <div className="repo-meta">
+            ★ {repo.stargazers_count} &nbsp;⑂ {repo.forks_count}
+            &nbsp; · &nbsp;{repo.language || "Not specified"}
+          </div>
+          <div className="actions">
+            <button className="btn primary" onClick={() => onDetails(repo)}>Details</button>
+            <a className="btn" href={repo.html_url} target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+      );
+    }
+
+    function RepoDetail({ repo, onBack }) {
+      const { data, loading, error } = useFetch(
+        `https://api.github.com/repos/${repo.full_name}/commits?per_page=5`
+      );
+
+      return (
+        <div className="panel">
+          <button className="btn" onClick={onBack}>← Back to repositories</button>
+          <h2 style={{marginTop:18}}>{repo.name}</h2>
+          <p>{repo.description || "No description provided."}</p>
+          <p className="muted">Language: {repo.language || "Not specified"} · Stars: {repo.stargazers_count}</p>
+          <a href={repo.html_url} target="_blank" rel="noreferrer">Open repository on GitHub ↗</a>
+          <h3 style={{marginTop:25}}>Latest 5 commits</h3>
+          {loading && <div className="status">Loading commits...</div>}
+          {error && <div className="status error">{error}</div>}
+          {data && data.map((commit, i) => (
+            <div className="exercise" key={commit.sha || i}>
+              <strong>{commit.commit.message.split("\n")[0]}</strong>
+              <p className="muted small">
+                {commit.commit.author?.name || "Unknown author"} · {new Date(commit.commit.author?.date).toLocaleDateString()}
+              </p>
+              <a href={commit.html_url} target="_blank" rel="noreferrer">View commit ↗</a>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    function Portfolio() {
+      const [filter, setFilter] = useState("All");
+      const [selected, setSelected] = useState(null);
+
+      const { data: repos, loading, error } = useFetch(
+        `https://api.github.com/users/${USER}/repos?sort=updated&per_page=10`
+      );
+
+      const {
+        data: folders,
+        loading: foldersLoading,
+        error: foldersError
+      } = useFetch(
+        `https://api.github.com/repos/${USER}/webmain/contents/`
+      );
+
+      const shown = (repos || []).filter(repo =>
+        filter === "All" || (repo.language || "").toLowerCase() === filter.toLowerCase()
+      );
+
+      const weeklyFolders = (folders || [])
+        .filter(item => item.type === "dir" && /^week/i.test(item.name))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, {
+          numeric: true, sensitivity: "base"
+        }));
+
+      return (
+        <>
+          <section className="panel">
+            <div className="eyebrow">TASK 1 · HOMEWORK</div>
+            <h2>GitHub-Powered Portfolio</h2>
+            <p className="muted">
+              Live data from my public GitHub account, updated repositories,
+              language filtering, project details and recent commits.
+            </p>
+            <Profile />
+          </section>
+
+          <section className="panel">
+            <div className="eyebrow">MY WORK</div>
+            <h2>My Weekly Programming Projects</h2>
+            <p className="muted">Weekly folders fetched directly from my webmain GitHub repository.</p>
+
+            {foldersLoading && <div className="status">Loading weekly folders...</div>}
+            {foldersError && <div className="status error">{foldersError}</div>}
+
+            {folders && (
+              <>
+                <span className="tag">{weeklyFolders.length} weekly folders found</span>
+                <div className="grid">
+                  {weeklyFolders.map(folder => (
+                    <article className="card" key={folder.name}>
+                      <h3>{folder.name}</h3>
+                      <p className="muted small">Coursework, exercises and programming projects.</p>
+                      <a className="btn primary"
+                        href={`https://${USER}.github.io/webmain/${encodeURIComponent(folder.name)}/`}
+                        target="_blank" rel="noreferrer">
+                        Open project ↗
+                      </a>
+                    </article>
+                  ))}
+                </div>
+              </>
+            )}
+          </section>
+
+          <section className="panel">
+            <h2>My Latest GitHub Repositories</h2>
+            <p className="muted small">Showing up to 10 recently updated public repositories.</p>
+
+            <div className="filters">
+              {["All", "JavaScript", "CSS", "Python"].map(value => (
+                <button key={value}
+                  className={filter === value ? "selected" : ""}
+                  onClick={() => setFilter(value)}>
+                  {value}
+                </button>
+              ))}
+            </div>
+
+            {loading && <div className="status">Fetching repositories...</div>}
+            {error && <div className="status error">{error}</div>}
+
+            {selected && <RepoDetail repo={selected} onBack={() => setSelected(null)} />}
+
+            {!selected && repos && (
+              <>
+                <span className="tag">{shown.length} repositories shown</span>
+                <div className="grid">
+                  {shown.map(repo => (
+                    <RepoCard key={repo.id} repo={repo} onDetails={setSelected} />
+                  ))}
+                </div>
+                {shown.length === 0 && <div className="status">No repositories match this language filter.</div>}
+              </>
+            )}
+          </section>
+        </>
+      );
+    }
+
+    function Explorer() {
+      const [username, setUsername] = useState("");
+      const [searchUser, setSearchUser] = useState("");
+      const [filter, setFilter] = useState("All");
+      const [selected, setSelected] = useState(null);
+
+      const { data, loading, error } = useFetch(
+        searchUser
+          ? `https://api.github.com/users/${encodeURIComponent(searchUser)}/repos?sort=updated&per_page=100`
+          : null
+      );
+
+      const shown = (data || []).filter(repo =>
+        filter === "All" || (repo.language || "").toLowerCase() === filter.toLowerCase()
+      );
+
+      function search(event) {
+        event.preventDefault();
+        if (username.trim()) {
+          setSelected(null);
+          setFilter("All");
+          setSearchUser(username.trim());
+        }
+      }
+
+      return (
+        <section className="panel">
+          <div className="eyebrow">TASK 2 · PRACTICE</div>
+          <h2>GitHub Repository Explorer</h2>
+          <p className="muted">Search for any public GitHub username and explore their repositories.</p>
+
+          <form onSubmit={search}>
+            <input className="input" value={username}
+              onChange={e => setUsername(e.target.value)}
+              placeholder="Enter GitHub username (e.g. octocat)" />
+            <button className="btn primary" type="submit">Search GitHub</button>
+          </form>
+
+          {loading && <div className="status">Searching repositories...</div>}
+          {error && <div className="status error">{error}</div>}
+
+          {data && (
+            <>
+              <h3 style={{marginTop:22}}>Repositories for {searchUser}</h3>
+              <div className="filters">
+                {["All", "JavaScript", "CSS", "Python"].map(value => (
+                  <button key={value}
+                    className={filter === value ? "selected" : ""}
+                    onClick={() => setFilter(value)}>{value}</button>
+                ))}
+              </div>
+
+              {selected && <RepoDetail repo={selected} onBack={() => setSelected(null)} />}
+
+              {!selected && (
+                <div className="grid">
+                  {shown.map(repo => (
+                    <article className="card" key={repo.id}>
+                      <h3>{repo.name}</h3>
+                      <p className="muted small">{repo.description || "No description provided."}</p>
+                      <div className="repo-meta">
+                        ★ {repo.stargazers_count} · {repo.language || "Not specified"}
+                        <br />Updated: {new Date(repo.updated_at).toLocaleDateString()}
+                      </div>
+                      <button className="btn primary" onClick={() => setSelected(repo)}>View details</button>
+                      {" "}
+                      <a className="btn" href={repo.html_url} target="_blank" rel="noreferrer">GitHub ↗</a>
+                    </article>
+                  ))}
+                </div>
+              )}
+              {shown.length === 0 && !selected && <div className="status">No repositories found for this filter.</div>}
+            </>
+          )}
+        </section>
+      );
+    }
+
+    function Exercises() {
+      const [post, setPost] = useState(null);
+      const [postLoading, setPostLoading] = useState(false);
+      const [postError, setPostError] = useState("");
+      const [parseResult, setParseResult] = useState("");
+      const [statusResult, setStatusResult] = useState("");
+      const [postResult, setPostResult] = useState("");
+
+      async function fetchPost() {
+        setPostLoading(true);
+        setPostError("");
+        setPost(null);
+        try {
+          const response = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+          if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+          const result = await response.json();
+          setPost(result);
+        } catch (error) {
+          setPostError(error.message);
+        } finally {
+          setPostLoading(false);
+        }
+      }
+
+      function compareJSON() {
+        const raw = '{"student":"Smriti","course":"Web Programming","week":14}';
+        const parsed = JSON.parse(raw);
+        setParseResult(
+          "JSON.parse() converts a JSON string into a JavaScript object.\\n" +
+          "Example: " + parsed.student + " is studying " + parsed.course + "."
+        );
+      }
+
+      async function checkResponse() {
+        try {
+          const response = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+          const type = response.headers.get("content-type");
+          setStatusResult(
+            "Status: " + response.status + "\\n" +
+            "Response OK: " + response.ok + "\\n" +
+            "Content-Type: " + type + "\\n" +
+            "JSON response: " + (type && type.includes("application/json"))
+          );
+        } catch (error) {
+          setStatusResult("Request failed: " + error.message);
+        }
+      }
+
+      async function createPost() {
+        try {
+          const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: "Week 14 API Practice",
+              body: "Testing a POST request using Fetch API.",
+              userId: 1
+            })
+          });
+          const result = await response.json();
+          setPostResult(JSON.stringify(result, null, 2));
+        } catch (error) {
+          setPostResult("Error: " + error.message);
+        }
+      }
+
+      return (
+        <section className="panel">
+          <div className="eyebrow">TASK 3 · STUDY GUIDE</div>
+          <h2>Fetch API Exercises</h2>
+          <p className="muted">Interactive practice for asynchronous requests, JSON handling and response validation.</p>
+
+          <div className="exercise">
+            <h3>Exercise 1 — Async useEffect and cleanup</h3>
+            <p className="muted">A reusable hook uses useEffect to request data and AbortController to cancel requests when a component unmounts or the URL changes.</p>
+            <pre>{`useEffect(() => {
   const controller = new AbortController();
-  async function load() {
+
+  async function loadData() {
     try {
-      const res = await fetch(url, { signal: controller.signal });
-      if (!res.ok) throw new Error(res.status);
-      setData(await res.json());
-    } catch (err) {
-      if (err.name !== "AbortError") setError(err.message);
+      const response = await fetch(url, {
+        signal: controller.signal
+      });
+      const data = await response.json();
+      setData(data);
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        setError(error.message);
+      }
     }
   }
-  load();
-  return () => controller.abort();
-}, [url]);`}</pre><button className="btn primary" onClick={()=>run("one",async()=>{const c=new AbortController();const r=await fetch("https://jsonplaceholder.typicode.com/posts/1",{signal:c.signal});if(!r.ok)throw Error(r.status);const d=await r.json();return "Success: fetched post "+d.id+" — "+d.title})}>Run async fetch demo</button>{result.one&&<pre>{result.one}</pre>}</div>
- <div className="exercise"><h3>Exercise 2 · Fetch post #1 and render JSON</h3><p className="muted small">fetch() returns a Response. Call response.json() to read and parse its JSON body.</p><button className="btn primary" onClick={()=>run("two",async()=>{const r=await fetch("https://jsonplaceholder.typicode.com/posts/1");if(!r.ok)throw Error(r.status);return await r.json()})}>Fetch post #1</button>{result.two&&<pre>{result.two}</pre>}</div>
- <div className="exercise"><h3>Exercise 3 · JSON.parse() vs response.json()</h3><p className="muted small">JSON.parse() converts an existing JSON string into a JavaScript value. response.json() asynchronously reads a response body and parses it.</p><pre>{`const text = '{"name":"Ada"}';
-const object = JSON.parse(text);
 
-const response = await fetch(url);
-const data = await response.json();`}</pre><button className="btn primary" onClick={()=>run("three",async()=>{const raw='{"name":"Ada","role":"student"}';return {parsedWithJSONparse:JSON.parse(raw),explanation:"response.json() reads a Response stream; JSON.parse() parses a string already in memory."}})}>Run parsing demo</button>{result.three&&<pre>{result.three}</pre>}</div>
- <div className="exercise"><h3>Exercise 4 · Check status and Content-Type</h3><p className="muted small">fetch does not reject for HTTP 404/500. Check response.ok and confirm the body is JSON before parsing.</p><pre>{`const response = await fetch(url);
-if (!response.ok) throw new Error(response.status);
-const type = response.headers.get("content-type") || "";
-if (!type.includes("application/json")) {
-  throw new Error("Expected JSON");
-}
-const data = await response.json();`}</pre><button className="btn primary" onClick={()=>run("four",async()=>{const r=await fetch("https://jsonplaceholder.typicode.com/posts/1");const type=r.headers.get("content-type")||"";return {status:r.status,ok:r.ok,contentType:type,isJSON:type.includes("application/json")}})}>Check real response</button>{result.four&&<pre>{result.four}</pre>}</div>
- <div className="exercise"><h3>Extra · REST API methods</h3><p className="muted small">GET reads, POST creates, PUT replaces, PATCH updates selected fields, DELETE removes.</p><button className="btn" onClick={()=>run("crud",async()=>{const r=await fetch("https://jsonplaceholder.typicode.com/posts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:"Week 14 practice",body:"POST request demo",userId:1})});return {status:r.status,body:await r.json()}})}>Test POST request</button>{result.crud&&<pre>{result.crud}</pre>}</div>
- </section>
-}
-ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
-</script></body></html>
+  loadData();
+  return () => controller.abort();
+}, [url]);`}</pre>
+            <span className="tag">Cleanup prevents unnecessary requests</span>
+          </div>
+
+          <div className="exercise">
+            <h3>Exercise 2 — Fetch Post #1</h3>
+            <p className="muted">Click the button to retrieve a post from JSONPlaceholder.</p>
+            <button className="btn primary" onClick={fetchPost}>Fetch Post #1</button>
+            {postLoading && <div className="status">Loading post...</div>}
+            {postError && <div className="status error">{postError}</div>}
+            {post && <div className="status">
+              <strong>{post.title}</strong>
+              <p>{post.body}</p>
+              <span className="muted small">Post ID: {post.id} · User ID: {post.userId}</span>
+            </div>}
+          </div>
+
+          <div className="exercise">
+            <h3>Exercise 3 — JSON.parse() vs response.json()</h3>
+            <p className="muted">
+              JSON.parse() converts a JSON string into a JavaScript value.
+              response.json() reads a Fetch response body and parses its JSON.
+            </p>
+            <button className="btn primary" onClick={compareJSON}>Run JSON.parse() demo</button>
+            {parseResult && <pre>{parseResult}</pre>}
+          </div>
+
+          <div className="exercise">
+            <h3>Exercise 4 — Check response status and content type</h3>
+            <p className="muted">A reliable request checks response.ok and the Content-Type header before using the response body.</p>
+            <button className="btn primary" onClick={checkResponse}>Check API response</button>
+            {statusResult && <pre>{statusResult}</pre>}
+          </div>
+
+          <div className="exercise">
+            <h3>Extra Practice — POST request</h3>
+            <p className="muted">Send sample data to JSONPlaceholder using the POST method.</p>
+            <button className="btn primary" onClick={createPost}>Send POST request</button>
+            {postResult && <pre>{postResult}</pre>}
+          </div>
+        </section>
+      );
+    }
+
+    function App() {
+      const [page, setPage] = useState(
+        window.location.hash.replace("#/", "") || "task1"
+      );
+
+      useEffect(() => {
+        function handleHash() {
+          setPage(window.location.hash.replace("#/", "") || "task1");
+        }
+        window.addEventListener("hashchange", handleHash);
+        return () => window.removeEventListener("hashchange", handleHash);
+      }, []);
+
+      function navigate(value) {
+        window.location.hash = "/" + value;
+        setPage(value);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      return (
+        <>
+          <section className="hero">
+            <div className="eyebrow">WEEK 14 · MONDAY · K0126_002</div>
+            <h1>API Integration with React</h1>
+            <p>
+              Connecting your app to the real world. This project demonstrates
+              REST API requests, reliable data fetching, reusable hooks,
+              GitHub integration, repository routing and error handling.
+            </p>
+
+            <nav className="nav">
+              <button className={page === "task1" ? "active" : ""} onClick={() => navigate("task1")}>Task 1 · GitHub Portfolio</button>
+              <button className={page === "task2" ? "active" : ""} onClick={() => navigate("task2")}>Task 2 · Repo Explorer</button>
+              <button className={page === "task3" ? "active" : ""} onClick={() => navigate("task3")}>Task 3 · Fetch Exercises</button>
+            </nav>
+          </section>
+
+          <main>
+            {page === "task1" && <Portfolio />}
+            {page === "task2" && <Explorer />}
+            {page === "task3" && <Exercises />}
+            {!["task1", "task2", "task3"].includes(page) && (
+              <section className="panel">
+                <h2>Page not found</h2>
+                <button className="btn primary" onClick={() => navigate("task1")}>Go to Task 1</button>
+              </section>
+            )}
+          </main>
+
+          <footer className="footer">
+            Smriti Shrestha · Computer Engineering · Gachon University
+            <br />Week 14 · API Integration with React
+          </footer>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
