@@ -1,7 +1,7 @@
-import { NavLink, Route, Routes, Link } from 'react-router-dom';
-import Home from './pages/Home.jsx';
-import Projects from './pages/Projects.jsx';
-import ProjectDetail from './pages/ProjectDetail.jsx';
+import Home from './Home.jsx';
+import Projects from './Projects.jsx';
+import ProjectDetail from './ProjectDetail.jsx';
+import About from './About.jsx';
 import About from './pages/About.jsx';
 import './styles.css';
 
