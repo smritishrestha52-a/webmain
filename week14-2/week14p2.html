@@ -120,14 +120,14 @@ a{color:#5d7fd0}
 </section>
 
 <section>
-<h2>02 · Interactive Server Lab 🧪</h2>
-<p>Start the simulated server and experiment with its routes.</p>
+<h2>02 · Browser Server Simulation 🧪</h2>
+<p>Run a browser simulation of the server routes. This demo does not start a Node.js process.</p>
 <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-<span class="status"><span class="dot" id="dot"></span><span id="status">Server stopped</span></span>
-<span class="muted small" id="portLabel">Port: 3000</span>
+<span class="status"><span class="dot" id="dot"></span><span id="status">Simulation stopped</span></span>
+<span class="muted small" id="portLabel">Simulated port: 3000</span>
 </div>
 <div style="margin:13px 0">
-<button class="green" onclick="startServer()">▶ Run Server</button>
+<button class="green" onclick="startServer()">▶ Run Simulation</button>
 <button class="secondary" onclick="resetServer()">↺ Reset</button>
 </div>
 <div class="tabs">
@@ -138,18 +138,18 @@ a{color:#5d7fd0}
 </div>
 <div id="fileInfo" class="small muted">server.js · Reference source code</div>
 <textarea id="fileEditor" class="code" spellcheck="false"></textarea>
-<div class="small muted">Edit the configuration and JSON files to experiment with the simulated server.</div>
+<div class="small muted">Edits stay in this page; they do not change files on disk or start a real server.</div>
 <div style="margin-top:12px">
 <button onclick="saveFile()">Save Changes</button>
 </div>
-<h3>Server Console</h3>
+<h3>Simulation Console</h3>
 <div class="console" id="console"><span class="info">Welcome to the Node.js Server Lab!
-Press Run Server to start the server.</span></div>
+Press Run Simulation to begin.</span></div>
 </section>
 
 <section>
 <h2>03 · Test Server Routes 🌷</h2>
-<p>Send HTTP requests and check the response status and body.</p>
+<p>Send simulated HTTP requests and check the response status and body.</p>
 <button onclick="runAll()" class="green">Run All Checks</button>
 <table>
 <thead><tr><th>Request</th><th>Expected</th><th>Result</th><th>Action</th></tr></thead>
@@ -188,101 +188,113 @@ Press Run Server to start the server.</span></div>
   "student": "Smriti Shrestha",
   "university": "Gachon University"
 }</textarea>
-<button onclick="applySettings()">Apply Settings & Restart</button>
+<button onclick="applySettings()">Apply Settings to Simulation</button>
 <p id="settingsStatus" class="small" aria-live="polite">Settings apply to this page's server simulation, not a live Node.js process.</p>
 <p class="small">Try entering invalid JSON to observe a simulated server error on GET /data.</p>
 </section>
 
 <section>
-<h2>05 · Run Node.js on Your Computer 💻</h2>
-<p>GitHub Pages cannot execute Node.js directly. The following is the actual server code to run locally.</p>
-<h3>Step 1 · Create the project</h3>
-<pre>mkdir simple-node-server
-cd simple-node-server
-npm init -y</pre>
-<h3>Step 2 · server.js</h3>
-<pre>const http = require('node:http');
-const fs = require('node:fs/promises');
+<h2>05 · Run a Real Node.js Server on Your Computer 💻</h2>
+<p>The controls above simulate server behavior in the browser. To run a real server, install Node.js 18 or newer and use the existing project files.</p>
+<p><a href="https://github.com/smritishrestha52-a/webmain/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download the project from GitHub</a>, extract it, and open the <code>week14-2</code> folder. Keep <code>server.js</code>, <code>package.json</code> and <code>students.json</code> together. The server uses port 3000 by default; optionally copy <code>.env.example</code> to <code>.env</code> to configure it.</p>
+<h3>Step 1 · Start the real server</h3>
+<p>Open a terminal in the <code>week14-2</code> folder and run:</p>
+<pre>npm start</pre>
+<h3>Step 2 · Test the server</h3>
+<p>With the server running, open <a href="http://localhost:3000/" target="_blank" rel="noopener">http://localhost:3000/</a>. You can also test <code>/time</code>, <code>/data</code> and <code>/other</code>.</p>
+<h3>Step 3 · server.js</h3>
+<pre>'use strict';
+
+const http = require('node:http');
+const fs = require('node:fs');
 const path = require('node:path');
 
-const PORT = Number(process.env.PORT ?? 3000);
+const envFile = path.join(__dirname, '.env');
+try {
+  const envText = fs.readFileSync(envFile, 'utf8');
+  for (const line of envText.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const separator = trimmed.indexOf('=');
+    if (separator < 1) continue;
+    const key = trimmed.slice(0, separator).trim();
+    const value = trimmed.slice(separator + 1).trim().replace(/^['"]|['"]$/g, '');
+    if (process.env[key] === undefined) process.env[key] = value;
+  }
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
 
+const PORT = Number(process.env.PORT ?? 3000);
 if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
   throw new RangeError('PORT must be an integer from 1 to 65535');
 }
 
+const dataFile = path.join(__dirname, 'students.json');
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
-  const pathname = url.pathname;
+  const url = new URL(req.url ?? '/', 'http://localhost');
 
-  if (req.method !== 'GET') {
-    res.writeHead(405, {'Content-Type': 'text/plain'});
-    return res.end('Method Not Allowed');
+  if (req.method === 'GET' && url.pathname === '/') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Welcome to my Node.js server, Smriti!');
   }
 
-  if (pathname === '/') {
-    res.writeHead(200, {'Content-Type': 'text/plain'});
-    return res.end('Welcome to my Node.js Server!');
+  if (req.method === 'GET' && url.pathname === '/time') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end(JSON.stringify({ time: new Date().toISOString() }));
   }
 
-  if (pathname === '/time') {
-    res.writeHead(200, {'Content-Type': 'application/json'});
-    return res.end(JSON.stringify({
-      time: new Date().toISOString()
-    }));
-  }
-
-  if (pathname === '/data') {
+  if (req.method === 'GET' && url.pathname === '/data') {
     try {
-      const file = path.join(__dirname, 'data.json');
-      const data = await fs.readFile(file, 'utf8');
-      const parsed = JSON.parse(data);
-
-      res.writeHead(200, {'Content-Type': 'application/json'});
-      return res.end(JSON.stringify(parsed));
+      const json = await fs.promises.readFile(dataFile, 'utf8');
+      JSON.parse(json);
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(json);
     } catch (error) {
-      res.writeHead(500, {'Content-Type': 'application/json'});
-      return res.end(JSON.stringify({
-        error: 'Could not read data.json'
-      }));
+      console.error('Could not read students.json:', error.message);
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify({ error: 'Could not read data file' }));
     }
   }
 
-  res.writeHead(404, {'Content-Type': 'text/plain'});
-  res.end('404 - Not Found');
+  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+  return res.end('Not Found');
 });
 
-server.listen(PORT, () => {
-  console.log('Server running at http://localhost:' + PORT);
-});
 server.on('error', (error) => {
   console.error('Server failed to start:', error.message);
   process.exitCode = 1;
+});
+
+server.listen(PORT, () => {
+  console.log('Node.js server running at http://localhost:' + PORT);
+  console.log('Routes: GET /, GET /time, GET /data');
 });</pre>
-<h3>Step 3 · package.json</h3>
+<h3>Step 4 · package.json</h3>
 <pre>{
-  "name": "simple-node-server",
+  "name": "smriti-week14-nodejs",
   "version": "1.0.0",
-  "description": "My first Node.js HTTP server",
+  "description": "Week 14 Friday Node.js assignment - Gachon University Web Programming",
   "main": "server.js",
   "scripts": {
-    "start": "node --env-file=.env server.js"
-  }
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "hello": "node 01-hello.js",
+    "practice": "node practice/exercise-1-cli.js"
+  },
+  "engines": { "node": ">=18" }
 }</pre>
-<h3>Step 4 · .env</h3>
+<h3>Step 5 · .env.example</h3>
 <pre>PORT=3000</pre>
-<p class="small">Node.js 20.6 or newer is required for the <code>--env-file</code> option used by the start script. It loads PORT from .env before starting the server.</p>
-<h3>Step 5 · data.json</h3>
+<p>Copy <code>.env.example</code> to <code>.env</code> only if you want to change the default port.</p>
+<h3>Step 6 · students.json</h3>
 <pre>{
-  "course": "Web Programming",
-  "week": 14,
-  "topic": "Node.js Server",
+  "course": "Web Programming K0126_002",
+  "week": "Week 14 Friday — Introduction to Node.js",
   "student": "Smriti Shrestha",
-  "university": "Gachon University"
+  "university": "Gachon University",
+  "skills": ["JavaScript", "Node.js", "HTTP", "CommonJS", "ES Modules"]
 }</pre>
-<h3>Step 6 · Start the server</h3>
-<pre>npm start</pre>
-<p>Open <a href="http://localhost:3000/" target="_blank">http://localhost:3000/</a> in your browser. You can also test <code>/time</code>, <code>/data</code> and <code>/other</code>.</p>
 </section>
 
 <section>
@@ -349,7 +361,9 @@ server.on('error', (error) => {
 
 <script>
 const files = {
-server:`const http = require('node:http');
+server:`'use strict';
+
+const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
@@ -360,51 +374,58 @@ if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
-  const pathname = url.pathname;
-
   if (req.method !== 'GET') {
-    res.writeHead(405, {'Content-Type':'text/plain'});
+    res.writeHead(405, {
+      Allow: 'GET',
+      'Content-Type': 'text/plain; charset=utf-8'
+    });
     return res.end('Method Not Allowed');
   }
 
+  const pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
+
   if (pathname === '/') {
-    res.writeHead(200, {'Content-Type':'text/plain'});
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('Welcome to my Node.js Server!');
   }
 
   if (pathname === '/time') {
-    res.writeHead(200, {'Content-Type':'application/json'});
-    return res.end(JSON.stringify({time:new Date().toISOString()}));
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end(JSON.stringify({ time: new Date().toISOString() }));
   }
 
   if (pathname === '/data') {
     try {
-      const data = await fs.readFile(
-        path.join(__dirname,'data.json'),'utf8'
-      );
-      res.writeHead(200, {'Content-Type':'application/json'});
-      return res.end(data);
-    } catch {
-      res.writeHead(500, {'Content-Type':'application/json'});
-      return res.end(JSON.stringify({error:'Could not read data.json'}));
+      const file = path.join(__dirname, 'data.json');
+      const contents = await fs.readFile(file, 'utf8');
+      const data = JSON.parse(contents);
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify(data));
+    } catch (error) {
+      console.error('Could not read data.json:', error.message);
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify({ error: 'Could not read data.json' }));
     }
   }
 
-  res.writeHead(404, {'Content-Type':'text/plain'});
-  res.end('404 - Not Found');
+  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+  return res.end('404 - Not Found');
 });
-
-server.listen(PORT,()=>console.log('Server running at http://localhost:' + PORT));
 
 server.on('error', (error) => {
   console.error('Server failed to start:', error.message);
   process.exitCode = 1;
+});
+
+server.listen(PORT, '127.0.0.1', () => {
+  console.log('Server running at http://localhost:' + PORT);
 });`,
 package:`{
-  "name":"simple-node-server",
+  "name":"week14-node-server-lab",
   "version":"1.0.0",
+  "description":"Week 14 Node.js server lab",
   "main":"server.js",
+  "engines":{"node":">=20.6.0"},
   "scripts":{"start":"node --env-file=.env server.js"}
 }`,
 env:`PORT=3000`,
@@ -453,9 +474,9 @@ function saveFile(){
 }
 function setStatus(on){
  running=on;
- document.getElementById('status').textContent=on?'Server running':'Server stopped';
+ document.getElementById('status').textContent=on?'Simulation running':'Simulation stopped';
  document.getElementById('dot').className=on?'dot on':'dot';
- document.getElementById('portLabel').textContent='Port: '+port;
+ document.getElementById('portLabel').textContent='Simulated port: '+port;
 }
 function startServer(){
  const p=Number(document.getElementById('portInput').value);
@@ -474,8 +495,8 @@ function startServer(){
  }
  setStatus(true);
  resetRouteResults();
- log('Server started successfully on port '+port+'.','success');
- log('Ready to receive GET requests.');
+ log('Browser simulation started on port '+port+'.','success');
+ log('Simulation ready to receive GET requests.');
  return true;
 }
 function saveCurrentEditor(){
@@ -483,7 +504,7 @@ function saveCurrentEditor(){
 }
 function resetServer(){
  setStatus(false);
- document.getElementById('console').textContent='Server reset. Press Run Server to begin.';
+ document.getElementById('console').textContent='Simulation reset. Press Run Simulation to begin.';
  resetRouteResults();
 }
 function resetRouteResults(){
@@ -502,8 +523,8 @@ function applySettings(){
 }
 function requestRoute(route){
  if(!running){
- log('Start the server before sending a request.','error');
- document.getElementById('response').textContent='Error: Server is stopped.';
+ log('Start the browser simulation before sending a request.','error');
+ document.getElementById('response').textContent='Error: Simulation is stopped.';
  return;
  }
  const pathname=new URL(route,'http://localhost').pathname;

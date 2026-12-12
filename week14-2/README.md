@@ -7,15 +7,16 @@
 
 1. Install Node.js LTS (Node 18 or newer).
 2. Open a terminal in this folder.
-3. Copy `.env.example` to `.env` and optionally change `PORT`.
+3. Optionally copy `.env.example` to `.env` and change `PORT`.
 4. Run `npm start`.
-5. Open `http://localhost:3000`, `/time`, and `/data`.
+5. Open `http://localhost:3000`, `/time`, or `/data`.
 
 No npm packages are required. The server uses Node's built-in `http`, `fs`, and `path` modules and reads simple `KEY=VALUE` settings from `.env` before starting.
 
 ## Included work
 
-- `server.js`: required GET `/`, GET `/time`, 404 routes, plus bonus GET `/data`.
+- `server.js`: GET `/`, GET `/time`, and GET `/data` routes, plus a 404 response.
+- `students.json`: JSON data returned by GET `/data`.
 - `01-hello.js`: command-line arguments and process information.
 - `02-commonjs/`: CommonJS module export/import challenge.
 - `03-esm/`: ES Module example.
