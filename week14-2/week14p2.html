@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14.2 | Node.js Server Lab</title>
+<style>
+:root{
+ --bg:#f4f7ff;--card:#fff;--ink:#253451;--muted:#77849c;
+ --blue:#6689e8;--light:#eaf0ff;--border:#e5eaf5;
+ --green:#258c68;--red:#d85c68;--shadow:0 8px 28px #344c8010;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ line-height:1.65}
+header{background:linear-gradient(120deg,#dce8ff,#eef0ff,#e4f7f5);
+ padding:35px 20px 30px;border-bottom:1px solid var(--border)}
+nav,.container{max-width:1050px;margin:auto}
+nav a{color:#5877c5;text-decoration:none;font-weight:700}
+.eyebrow{color:#7187bd;font-size:12px;letter-spacing:2px;font-weight:800;margin-top:27px}
+h1{font-size:clamp(30px,5vw,43px);margin:5px 0;color:#263957}
+.subtitle{color:#66758f;max-width:700px}
+.tag{display:inline-block;background:#fff;padding:7px 13px;border-radius:20px;
+ font-size:12px;color:#6178b4;margin:12px 5px 0 0}
+.container{padding:25px 18px 70px}
+section{background:var(--card);border:1px solid var(--border);
+ border-radius:17px;padding:23px;margin:20px 0;box-shadow:var(--shadow)}
+h2{font-size:21px;margin:0 0 8px}
+h3{font-size:15px;margin:15px 0 8px}
+p,.muted{color:var(--muted)}
+.small{font-size:13px}
+.steps{padding-left:22px}
+.steps li{padding:5px 0}
+button{border:0;border-radius:9px;padding:10px 16px;background:var(--blue);
+ color:white;font-weight:700;cursor:pointer;margin:4px;transition:.2s}
+button:hover{filter:brightness(.94);transform:translateY(-1px)}
+button.secondary{background:#edf1fb;color:#526b9d}
+button.green{background:#278b68}
+button.red{background:#d85c68}
+button:disabled{opacity:.5;cursor:not-allowed}
+.status{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;
+ background:#f0f2f7;border-radius:30px;font-size:13px;font-weight:700}
+.dot{width:9px;height:9px;border-radius:50%;background:#aab2c2}
+.dot.on{background:#2cba82;box-shadow:0 0 0 4px #2cba821b}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin:16px 0}
+.tab{background:#eef2fc;color:#62769e}
+.tab.active{background:#6689e8;color:white}
+pre,textarea.code{background:#19253a;color:#dce8ff;border-radius:12px;
+ padding:17px;overflow:auto;font-family:monospace;font-size:13px}
+textarea{width:100%;min-height:115px;border:1px solid var(--border);
+ border-radius:10px;padding:12px;font:13px monospace;resize:vertical}
+textarea.code{width:100%;min-height:220px}
+.console{background:#19253a;color:#dce8ff;border-radius:12px;
+ min-height:135px;padding:17px;font:13px/1.8 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.console .success{color:#79e2b4}
+.console .error{color:#ff9ba5}
+.console .info{color:#a9c3ff}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:#65789c;background:#f7f9ff}
+.pill{padding:4px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.pass{background:#e4f7ef;color:#21845f}
+.fail{background:#ffeded;color:#c84e59}
+.wait{background:#eef1f6;color:#7d899e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.stat{padding:16px;background:#f5f7ff;border-radius:12px}
+.stat strong{display:block;font-size:24px;color:#5477ce}
+input{padding:9px;border:1px solid var(--border);border-radius:8px;width:100%;color:var(--ink)}
+input.score{width:65px}
+label{font-size:12px;color:var(--muted);display:block;margin:7px 0 3px}
+.student{padding:13px 0;border-bottom:1px solid var(--border)}
+.quiz{background:#f6f8ff;padding:14px;border-radius:12px;margin:12px 0}
+.quiz button{background:white;color:#51678f;border:1px solid var(--border)}
+.quiz button.chosen{background:#dce8ff;border-color:#6689e8}
+.answer{display:none;color:#26815f;font-size:13px;padding:8px}
+footer{text-align:center;color:#8b98ac;padding:30px;font-size:12px}
+a{color:#5d7fd0}
+@media(max-width:600px){
+ section{padding:16px}header{padding:25px 17px}
+ table{font-size:11px}th,td{padding:8px 5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav><a href="../index.html">← Back to Main Portfolio</a></nav>
+<div class="eyebrow">WEB PROGRAMMING · WEEK 14.2</div>
+<h1>Build a Simple Node.js Server ☁️</h1>
+<p class="subtitle">Learn Node.js fundamentals by building a tiny HTTP server, testing routes, working with JSON files and understanding server responses.</p>
+<span class="tag">NODE.JS</span>
+<span class="tag">HTTP MODULE</span>
+<span class="tag">JSON</span>
+<span class="tag">SERVER DEVELOPMENT</span>
+</header>
+
+<main class="container">
+
+<section>
+<h2>01 · Learning Objectives</h2>
+<p>In this practical lab, I will learn how to create and test a simple Node.js HTTP server.</p>
+<div class="grid">
+<div class="stat"><strong>04</strong><span>Server routes</span></div>
+<div class="stat"><strong>04</strong><span>Project files</span></div>
+<div class="stat"><strong>05</strong><span>Student records</span></div>
+<div class="stat"><strong>100%</strong><span>Hands-on practice</span></div>
+</div>
+<h3>Lab steps</h3>
+<ol class="steps">
+<li>Create a project folder.</li>
+<li>Initialize Node.js using npm.</li>
+<li>Create a server using the built-in HTTP module.</li>
+<li>Implement GET routes and a 404 response.</li>
+<li>Configure the server port using an environment file.</li>
+<li>Read JSON data using the File System module.</li>
+<li>Test the server and calculate student grades.</li>
+</ol>
+</section>
+
+<section>
+<h2>02 · Interactive Server Lab 🧪</h2>
+<p>Start the simulated server and experiment with its routes.</p>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+<span class="status"><span class="dot" id="dot"></span><span id="status">Server stopped</span></span>
+<span class="muted small" id="portLabel">Port: 3000</span>
+</div>
+<div style="margin:13px 0">
+<button class="green" onclick="startServer()">▶ Run Server</button>
+<button class="secondary" onclick="resetServer()">↺ Reset</button>
+</div>
+<div class="tabs">
+<button class="tab active" onclick="showFile('server',this)">server.js</button>
+<button class="tab" onclick="showFile('package',this)">package.json</button>
+<button class="tab" onclick="showFile('env',this)">.env</button>
+<button class="tab" onclick="showFile('data',this)">data.json</button>
+</div>
+<div id="fileInfo" class="small muted">server.js · Reference source code</div>
+<textarea id="fileEditor" class="code" spellcheck="false"></textarea>
+<div class="small muted">Edit the configuration and JSON files to experiment with the simulated server.</div>
+<div style="margin-top:12px">
+<button onclick="saveFile()">Save Changes</button>
+</div>
+<h3>Server Console</h3>
+<div class="console" id="console"><span class="info">Welcome to the Node.js Server Lab!
+Press Run Server to start the server.</span></div>
+</section>
+
+<section>
+<h2>03 · Test Server Routes 🌷</h2>
+<p>Send HTTP requests and check the response status and body.</p>
+<button onclick="runAll()" class="green">Run All Checks</button>
+<table>
+<thead><tr><th>Request</th><th>Expected</th><th>Result</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>GET /</td><td>200 · Welcome</td><td id="r0"><span class="pill wait">Waiting</span></td><td><button onclick="requestRoute('/')">Send</button></td></tr>
+<tr><td>GET /time</td><td>200 · Time JSON</td><td id="r1"><span class="pill wait">Waiting</span></td><td><button onclick="requestRoute('/time')">Send</button></td></tr>
+<tr><td>GET /data</td><td>200 · JSON data</td><td id="r2"><span class="pill wait">Waiting</span></td><td><button onclick="requestRoute('/data')">Send</button></td></tr>
+<tr><td>GET /other</td><td>404 · Not Found</td><td id="r3"><span class="pill wait">Waiting</span></td><td><button onclick="requestRoute('/other')">Send</button></td></tr>
+</tbody>
+</table>
+<h3>Latest Response</h3>
+<div class="console" id="response">No request sent yet.</div>
+<h3>Try a query string</h3>
+<p class="small">A query string should not change the route because the server checks the URL pathname.</p>
+<button class="secondary" onclick="requestRoute('/time?format=iso')">Try /time?format=iso</button>
+</section>
+
+<section>
+<h2>04 · Experiment with Server Settings</h2>
+<p>Change the simulated server's port, welcome message, or JSON data. Apply the settings, then test the routes in Part 03.</p>
+<div class="grid">
+<div>
+<label>Server port (.env)</label>
+<input id="portInput" value="3000" type="number" min="1" max="65535">
+</div>
+<div>
+<label>Server message</label>
+<input id="messageInput" value="Welcome to my Node.js Server!">
+</div>
+</div>
+<label>data.json content</label>
+<textarea id="jsonInput">{
+  "course": "Web Programming",
+  "week": 14,
+  "topic": "Node.js Server",
+  "student": "Smriti Shrestha",
+  "university": "Gachon University"
+}</textarea>
+<button onclick="applySettings()">Apply Settings & Restart</button>
+<p id="settingsStatus" class="small" aria-live="polite">Settings apply to this page's server simulation, not a live Node.js process.</p>
+<p class="small">Try entering invalid JSON to observe a simulated server error on GET /data.</p>
+</section>
+
+<section>
+<h2>05 · Run Node.js on Your Computer 💻</h2>
+<p>GitHub Pages cannot execute Node.js directly. The following is the actual server code to run locally.</p>
+<h3>Step 1 · Create the project</h3>
+<pre>mkdir simple-node-server
+cd simple-node-server
+npm init -y</pre>
+<h3>Step 2 · server.js</h3>
+<pre>const http = require('node:http');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+
+const PORT = Number(process.env.PORT ?? 3000);
+
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  throw new RangeError('PORT must be an integer from 1 to 65535');
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  const pathname = url.pathname;
+
+  if (req.method !== 'GET') {
+    res.writeHead(405, {'Content-Type': 'text/plain'});
+    return res.end('Method Not Allowed');
+  }
+
+  if (pathname === '/') {
+    res.writeHead(200, {'Content-Type': 'text/plain'});
+    return res.end('Welcome to my Node.js Server!');
+  }
+
+  if (pathname === '/time') {
+    res.writeHead(200, {'Content-Type': 'application/json'});
+    return res.end(JSON.stringify({
+      time: new Date().toISOString()
+    }));
+  }
+
+  if (pathname === '/data') {
+    try {
+      const file = path.join(__dirname, 'data.json');
+      const data = await fs.readFile(file, 'utf8');
+      const parsed = JSON.parse(data);
+
+      res.writeHead(200, {'Content-Type': 'application/json'});
+      return res.end(JSON.stringify(parsed));
+    } catch (error) {
+      res.writeHead(500, {'Content-Type': 'application/json'});
+      return res.end(JSON.stringify({
+        error: 'Could not read data.json'
+      }));
+    }
+  }
+
+  res.writeHead(404, {'Content-Type': 'text/plain'});
+  res.end('404 - Not Found');
+});
+
+server.listen(PORT, () => {
+  console.log('Server running at http://localhost:' + PORT);
+});
+server.on('error', (error) => {
+  console.error('Server failed to start:', error.message);
+  process.exitCode = 1;
+});</pre>
+<h3>Step 3 · package.json</h3>
+<pre>{
+  "name": "simple-node-server",
+  "version": "1.0.0",
+  "description": "My first Node.js HTTP server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  }
+}</pre>
+<h3>Step 4 · .env</h3>
+<pre>PORT=3000</pre>
+<p class="small">Node.js 20.6 or newer is required for the <code>--env-file</code> option used by the start script. It loads PORT from .env before starting the server.</p>
+<h3>Step 5 · data.json</h3>
+<pre>{
+  "course": "Web Programming",
+  "week": 14,
+  "topic": "Node.js Server",
+  "student": "Smriti Shrestha",
+  "university": "Gachon University"
+}</pre>
+<h3>Step 6 · Start the server</h3>
+<pre>npm start</pre>
+<p>Open <a href="http://localhost:3000/" target="_blank">http://localhost:3000/</a> in your browser. You can also test <code>/time</code>, <code>/data</code> and <code>/other</code>.</p>
+</section>
+
+<section>
+<h2>06 · Student Grade Calculator 📊</h2>
+<p>Enter three assignment scores for each student. Calculate individual grades and the overall class average.</p>
+<div id="students"></div>
+<button class="green" onclick="calculateGrades()">Calculate Grades</button>
+<button class="secondary" onclick="showGradeResults()">Show Results</button>
+<button class="secondary" onclick="downloadGrades()">Download JSON</button>
+<p id="gradeMessage" class="small" aria-live="polite"></p>
+<div id="gradeOutput" hidden>
+<div id="gradeResults"></div>
+<div class="grid" style="margin-top:15px">
+<div class="stat"><span class="muted small">Class average</span><strong id="classAverage">—</strong></div>
+<div class="stat"><span class="muted small">Students</span><strong id="studentCount">5</strong></div>
+</div>
+<div id="distribution" class="muted small" style="margin-top:14px"></div>
+<div id="gradeJSON" class="console" style="margin-top:12px"></div>
+</div>
+<p class="small">Grade thresholds: A = 90+, B = 80+, C = 70+, D = 60+, F = below 60.</p>
+</section>
+
+<section>
+<h2>07 · Knowledge Check 📚</h2>
+<p>Review what you learned about Node.js.</p>
+<div class="quiz">
+<strong>Q1. When should you use readFile instead of readFileSync?</strong>
+<div><button onclick="checkAnswer(0,0)">A. Always</button><button onclick="checkAnswer(0,1)">B. When asynchronous file reading is preferred</button><button onclick="checkAnswer(0,2)">C. Only for images</button></div>
+<div class="answer" id="answer0">Correct! Asynchronous readFile prevents file reading from blocking the event loop.</div>
+</div>
+<div class="quiz">
+<strong>Q2. What does require('./math') return?</strong>
+<div><button onclick="checkAnswer(1,0)">A. The exported module value</button><button onclick="checkAnswer(1,1)">B. The server port</button><button onclick="checkAnswer(1,2)">C. An HTML page</button></div>
+<div class="answer" id="answer1">Correct! require() returns the value exported using module.exports.</div>
+</div>
+<div class="quiz">
+<strong>Q3. Which module creates a basic HTTP server?</strong>
+<div><button onclick="checkAnswer(2,0)">A. fs</button><button onclick="checkAnswer(2,1)">B. http</button><button onclick="checkAnswer(2,2)">C. path</button></div>
+<div class="answer" id="answer2">Correct! Node.js has a built-in http module for creating HTTP servers.</div>
+</div>
+<div class="quiz">
+<strong>Q4. Why should .env not be committed to Git?</strong>
+<div><button onclick="checkAnswer(3,0)">A. It contains HTML</button><button onclick="checkAnswer(3,1)">B. It may contain private configuration</button><button onclick="checkAnswer(3,2)">C. It is a folder</button></div>
+<div class="answer" id="answer3">Correct! Environment files can contain private information and secrets.</div>
+</div>
+</section>
+
+<section>
+<h2>08 · Lab Completion ✨</h2>
+<p>My learning checklist for this lab:</p>
+<div id="checklist">
+<p><label><input type="checkbox"> Created a Node.js project</label></p>
+<p><label><input type="checkbox"> Implemented HTTP server routes</label></p>
+<p><label><input type="checkbox"> Tested the server responses</label></p>
+<p><label><input type="checkbox"> Read JSON data from a file</label></p>
+<p><label><input type="checkbox"> Calculated student grades</label></p>
+<p><label><input type="checkbox"> Completed the knowledge check</label></p>
+</div>
+<p class="small">Completion goal: successfully run the local server, test every route and explain the HTTP response codes.</p>
+</section>
+
+</main>
+<footer>SMRITI SHRESTHA · GACHON UNIVERSITY · WEB PROGRAMMING 2026<br>Week 14.2 · Node.js Fundamentals ☁️</footer>
+
+<script>
+const files = {
+server:`const http = require('node:http');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+
+const PORT = Number(process.env.PORT ?? 3000);
+
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  throw new RangeError('PORT must be an integer from 1 to 65535');
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  const pathname = url.pathname;
+
+  if (req.method !== 'GET') {
+    res.writeHead(405, {'Content-Type':'text/plain'});
+    return res.end('Method Not Allowed');
+  }
+
+  if (pathname === '/') {
+    res.writeHead(200, {'Content-Type':'text/plain'});
+    return res.end('Welcome to my Node.js Server!');
+  }
+
+  if (pathname === '/time') {
+    res.writeHead(200, {'Content-Type':'application/json'});
+    return res.end(JSON.stringify({time:new Date().toISOString()}));
+  }
+
+  if (pathname === '/data') {
+    try {
+      const data = await fs.readFile(
+        path.join(__dirname,'data.json'),'utf8'
+      );
+      res.writeHead(200, {'Content-Type':'application/json'});
+      return res.end(data);
+    } catch {
+      res.writeHead(500, {'Content-Type':'application/json'});
+      return res.end(JSON.stringify({error:'Could not read data.json'}));
+    }
+  }
+
+  res.writeHead(404, {'Content-Type':'text/plain'});
+  res.end('404 - Not Found');
+});
+
+server.listen(PORT,()=>console.log('Server running at http://localhost:' + PORT));
+
+server.on('error', (error) => {
+  console.error('Server failed to start:', error.message);
+  process.exitCode = 1;
+});`,
+package:`{
+  "name":"simple-node-server",
+  "version":"1.0.0",
+  "main":"server.js",
+  "scripts":{"start":"node --env-file=.env server.js"}
+}`,
+env:`PORT=3000`,
+data:`{
+  "course":"Web Programming",
+  "week":14,
+  "topic":"Node.js Server",
+  "student":"Smriti Shrestha",
+  "university":"Gachon University"
+}`
+};
+let currentFile='server';
+let running=false;
+let port=3000;
+let message='Welcome to my Node.js Server!';
+let data=JSON.parse(files.data);
+let grades=[];
+let gradeSummary=null;
+
+function log(text,type='info'){
+ const c=document.getElementById('console');
+ const span=document.createElement('span');
+ span.className=type;
+ span.textContent='\n> '+text;
+ c.appendChild(span);
+ c.scrollTop=c.scrollHeight;
+}
+function showFile(name,btn){
+ currentFile=name;
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+ const fileName={server:'server.js',package:'package.json',env:'.env',data:'data.json'}[name];
+ document.getElementById('fileInfo').textContent=fileName+' · Project file';
+ document.getElementById('fileEditor').value=files[name];
+}
+function saveFile(){
+ files[currentFile]=document.getElementById('fileEditor').value;
+ if(currentFile==='env'){
+  const match=files.env.match(/PORT\s*=\s*(\d+)/);
+  if(match)document.getElementById('portInput').value=match[1];
+ }
+ if(currentFile==='data'){
+  try{data=JSON.parse(files.data);log('JSON file saved successfully.','success')}
+  catch(e){log('Invalid JSON: '+e.message,'error')}
+ }else log(currentFile+' saved successfully.','success');
+}
+function setStatus(on){
+ running=on;
+ document.getElementById('status').textContent=on?'Server running':'Server stopped';
+ document.getElementById('dot').className=on?'dot on':'dot';
+ document.getElementById('portLabel').textContent='Port: '+port;
+}
+function startServer(){
+ const p=Number(document.getElementById('portInput').value);
+ if(!Number.isInteger(p)||p<1||p>65535){
+ log('Invalid port number.','error');return false;
+ }
+ saveCurrentEditor();
+ port=p;
+ message=document.getElementById('messageInput').value||'Welcome!';
+ try{data=JSON.parse(document.getElementById('jsonInput').value)}
+ catch(e){data=null}
+ files.env='PORT='+port;
+ files.data=document.getElementById('jsonInput').value;
+ if(currentFile==='env'||currentFile==='data'){
+ document.getElementById('fileEditor').value=files[currentFile];
+ }
+ setStatus(true);
+ resetRouteResults();
+ log('Server started successfully on port '+port+'.','success');
+ log('Ready to receive GET requests.');
+ return true;
+}
+function saveCurrentEditor(){
+ files[currentFile]=document.getElementById('fileEditor').value;
+}
+function resetServer(){
+ setStatus(false);
+ document.getElementById('console').textContent='Server reset. Press Run Server to begin.';
+ resetRouteResults();
+}
+function resetRouteResults(){
+ document.getElementById('response').textContent='No request sent yet.';
+ ['r0','r1','r2','r3'].forEach(id=>document.getElementById(id).innerHTML='<span class="pill wait">Waiting</span>');
+}
+function applySettings(){
+ const settingsStatus=document.getElementById('settingsStatus');
+ if(startServer()){
+  settingsStatus.textContent='Settings applied. Test GET /, /time, or /data in Part 03.';
+  settingsStatus.style.color='var(--green)';
+ }else{
+  settingsStatus.textContent='Settings were not applied. Enter a port from 1 to 65535; the previous server settings remain active.';
+  settingsStatus.style.color='var(--red)';
+ }
+}
+function requestRoute(route){
+ if(!running){
+ log('Start the server before sending a request.','error');
+ document.getElementById('response').textContent='Error: Server is stopped.';
+ return;
+ }
+ const pathname=new URL(route,'http://localhost').pathname;
+ let status,body;
+ if(pathname==='/'){
+  status=200;body=message;
+ }else if(pathname==='/time'){
+  status=200;body=JSON.stringify({time:new Date().toISOString(),port},null,2);
+ }else if(pathname==='/data'){
+  try{
+   data=JSON.parse(document.getElementById('jsonInput').value);
+   status=200;body=JSON.stringify(data,null,2);
+  }catch(e){
+   status=500;body=JSON.stringify({error:'Could not read data.json. Invalid JSON.'},null,2);
+  }
+ }else{
+  status=404;body='404 - Not Found';
+ }
+ document.getElementById('response').textContent=
+ 'GET '+route+'\nHTTP Status: '+status+'\n\n'+body;
+ log('GET '+route+' → '+status,status<400?'success':'error');
+ const index=pathname==='/'?0:pathname==='/time'?1:pathname==='/data'?2:3;
+ document.getElementById('r'+index).innerHTML=
+ '<span class="pill '+((index===3?status===404:status===200)?'pass':'fail')+'">'+status+' '+((index===3?status===404:status===200)?'Passed':'Failed')+'</span>';
+}
+function runAll(){
+ if(!running){startServer()}
+ ['/', '/time', '/data', '/other'].forEach(r=>requestRoute(r));
+ log('All route checks completed.','success');
+}
+function calculateGrades(){
+ grades=[];
+ gradeSummary=null;
+ document.getElementById('gradeOutput').hidden=true;
+ document.getElementById('gradeMessage').textContent='';
+ const students=[...document.querySelectorAll('.student')];
+ const results=[];
+ for(let i=0;i<students.length;i++){
+  const name=students[i].querySelector('.studentName').value.trim()||'Student '+(i+1);
+  const scores=[...students[i].querySelectorAll('.score')].map(x=>x.value===''?NaN:Number(x.value));
+  if(scores.length!==3||scores.some(x=>!Number.isFinite(x)||x<0||x>100)){
+   document.getElementById('gradeMessage').textContent='Please enter valid scores from 0 to 100.';
+   return;
+  }
+  const average=scores.reduce((a,b)=>a+b,0)/3;
+  const grade=average>=90?'A':average>=80?'B':average>=70?'C':average>=60?'D':'F';
+  results.push({name,scores,average:Number(average.toFixed(2)),grade});
+ }
+ grades=results;
+ const classAvg=results.reduce((a,b)=>a+b.average,0)/results.length;
+ const counts={A:0,B:0,C:0,D:0,F:0};
+ results.forEach(s=>counts[s.grade]++);
+ gradeSummary={classAvg,counts};
+ document.getElementById('gradeMessage').textContent='Grades calculated. Press Show Results to view them.';
+}
+function showGradeResults(){
+ if(!grades.length||!gradeSummary){
+  document.getElementById('gradeMessage').textContent='Calculate grades first.';
+  return;
+ }
+ const {classAvg,counts}=gradeSummary;
+ document.getElementById('gradeResults').innerHTML=
+ '<table><thead><tr><th>Student</th><th>Score 1</th><th>Score 2</th><th>Score 3</th><th>Average</th><th>Grade</th></tr></thead><tbody>'+
+ grades.map(s=>'<tr><td>'+escapeHTML(s.name)+'</td>'+s.scores.map(v=>'<td>'+v+'</td>').join('')+'<td>'+s.average+'</td><td><b>'+s.grade+'</b></td></tr>').join('')+'</tbody></table>';
+ document.getElementById('classAverage').textContent=classAvg.toFixed(2);
+ document.getElementById('studentCount').textContent=grades.length;
+ document.getElementById('distribution').textContent='Grade distribution: '+Object.entries(counts).map(([k,v])=>k+': '+v).join(' · ');
+ document.getElementById('gradeJSON').textContent=JSON.stringify(grades,null,2);
+ document.getElementById('gradeOutput').hidden=false;
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function downloadGrades(){
+ if(!grades.length){
+  document.getElementById('gradeMessage').textContent='Calculate grades before downloading.';
+  return;
+ }
+ const blob=new Blob([JSON.stringify(grades,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='student-grades.json';a.click();
+ URL.revokeObjectURL(url);
+}
+function checkAnswer(question,choice){
+ const correct=[1,0,1,1];
+ const buttons=document.querySelectorAll('.quiz')[question].querySelectorAll('button');
+ buttons.forEach((b,i)=>b.classList.toggle('chosen',i===choice));
+ const answer=document.getElementById('answer'+question);
+ answer.style.display='block';
+ answer.textContent=choice===correct[question]?
+ '✓ Correct! '+answer.textContent.replace('Correct! ',''):
+ '✗ Not quite. Try again! '+(question===0?'Think about non-blocking file operations.':question===1?'Think about module.exports.':question===2?'Think about HTTP requests.':'Think about private configuration.');
+ answer.style.color=choice===correct[question]?'#26815f':'#c84e59';
+}
+function createStudents(){
+ const initial=[
+ ['Nisha',84,79,90],
+ ['Rohan',62,58,66],
+ ['Priya',95,89,93],
+ ['Kiran',71,74,68],
+ ['Anita',52,47,55]
+ ];
+ document.getElementById('students').innerHTML=initial.map((s,i)=>
+ '<div class="student"><label>Student '+(i+1)+'</label>'+
+ '<input class="studentName" value="'+s[0]+'" aria-label="Student name">'+
+ '<div class="grid"><div><label>Assignment 1</label><input class="score" type="number" min="0" max="100" value="'+s[1]+'"></div>'+
+ '<div><label>Assignment 2</label><input class="score" type="number" min="0" max="100" value="'+s[2]+'"></div>'+
+ '<div><label>Assignment 3</label><input class="score" type="number" min="0" max="100" value="'+s[3]+'"></div></div></div>'
+ ).join('');
+}
+createStudents();
+document.getElementById('students').addEventListener('input',()=>{
+ grades=[];
+ gradeSummary=null;
+ document.getElementById('gradeOutput').hidden=true;
+ document.getElementById('gradeMessage').textContent='';
+});
+showFile('server',document.querySelector('.tab'));
+</script>
+</body>
+</html>
