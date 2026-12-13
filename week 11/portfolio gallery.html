@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Gallery - Week 11</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #26384a;
+      background: #eaf5ff;
+      padding: 30px;
+    }
+    .gallery { max-width: 1100px; margin: auto; }
+    h1 { color: #2563a6; margin-bottom: 4px; }
+    .subtitle { margin-top: 0; color: #52718e; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+    .filter {
+      border: 1px solid #b9d2e8;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: white;
+      color: #26384a;
+      cursor: pointer;
+    }
+    .filter[aria-pressed="true"] {
+      color: white;
+      border-color: #2563a6;
+      background: #2563a6;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .project-card {
+      min-width: 0;
+      padding: 20px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(50, 100, 150, 0.15);
+    }
+    .project-card h2 { color: #2563a6; font-size: 20px; }
+    .project-card p { line-height: 1.5; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      border-radius: 999px;
+      padding: 5px 8px;
+      color: #2563a6;
+      background: #dfefff;
+      font-size: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main class="gallery" id="root"></main>
+  <script type="text/babel">
+    const projects = [
+      {
+        title: "Greeting Component",
+        week: "Week 11",
+        description: "A simple reusable React greeting component.",
+        technologies: ["React", "JavaScript"]
+      },
+      {
+        title: "Student Profile",
+        week: "Week 11",
+        description: "Student information rendered with props.",
+        technologies: ["React", "CSS"]
+      },
+      {
+        title: "Portfolio Website",
+        week: "Personal",
+        description: "A responsive web programming portfolio.",
+        technologies: ["HTML", "CSS", "JavaScript"]
+      },
+      {
+        title: "Product Cards",
+        week: "Week 11",
+        description: "Reusable product cards with stock status.",
+        technologies: ["React", "JavaScript"]
+      }
+    ];
+
+    function FilterBar({ selected, onSelect }) {
+      const filters = ["All", ...new Set(projects.flatMap((project) => project.technologies))];
+      return (
+        <nav className="filters" aria-label="Filter projects">
+          {filters.map((filter) => (
+            <button
+              type="button"
+              key={filter}
+              className="filter"
+              aria-pressed={selected === filter}
+              onClick={() => onSelect(filter)}
+            >
+              {filter}
+            </button>
+          ))}
+        </nav>
+      );
+    }
+
+    function App() {
+      const [selected, setSelected] = React.useState("All");
+      const visible = selected === "All"
+        ? projects
+        : projects.filter((project) => project.technologies.includes(selected));
+
+      return (
+        <>
+          <h1>Smriti's Portfolio Gallery</h1>
+          <p className="subtitle">Week 11 - filterable React projects</p>
+          <FilterBar selected={selected} onSelect={setSelected} />
+          <p role="status">Showing {visible.length} of {projects.length} projects</p>
+          <section className="project-grid" aria-label="Portfolio projects">
+            {visible.map((project) => (
+              <article className="project-card" key={project.title}>
+                <h2>{project.title}</h2>
+                <p>{project.week}</p>
+                <p>{project.description}</p>
+                <div className="tags">
+                  {project.technologies.map((technology) => (
+                    <span className="tag" key={technology}>{technology}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </section>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

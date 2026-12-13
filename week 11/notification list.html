@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification List - Week 11</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #26384a;
+      background: #eaf5ff;
+      padding: 30px;
+    }
+    h1 { color: #2563a6; }
+    .panel {
+      max-width: 480px;
+      margin-top: 20px;
+      padding: 22px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(50, 100, 150, 0.15);
+    }
+    .panel h2 { margin-top: 0; color: #2563a6; }
+    .notifications {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .notification {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    .success { color: #17643a; background: #dff4e7; }
+    .warning { color: #805f12; background: #fff1c7; }
+    .info { color: #27616b; background: #dff3fb; }
+  </style>
+</head>
+<body>
+  <h1>Week 11 - Notification List</h1>
+  <p>Created by: Smriti Shrestha | Student ID: 202637513</p>
+  <div id="root"></div>
+  <script type="text/babel">
+    const notifications = [
+      { id: 1, type: "success", message: "Profile updated successfully" },
+      { id: 2, type: "warning", message: "Password expires in 3 days" },
+      { id: 3, type: "info", message: "New lecture materials available" }
+    ];
+
+    function NotificationItem({ type, message }) {
+      const icon = type === "success" ? "OK" : type === "warning" ? "!" : "i";
+      return (
+        <li className={`notification ${type}`}>
+          <span aria-hidden="true">{icon}</span>
+          <span>{message}</span>
+        </li>
+      );
+    }
+
+    function NotificationList() {
+      return (
+        <div className="panel">
+          <h2>Notifications</h2>
+          <ul className="notifications">
+            {notifications.map((notification) => (
+              <NotificationItem
+                key={notification.id}
+                type={notification.type}
+                message={notification.message}
+              />
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<NotificationList />);
+  </script>
+</body>
+</html>
