@@ -10,7 +10,7 @@ This project follows the Week 13 Friday React Router homework brief.
 - `/contact` — React-controlled form; submission is logged to the browser console
 - `NavLink` active styling, shared `Layout` with `Outlet`, and a 404 catch-all route
 - Project information is stored separately in `src/data.js`
-- Responsive CSS grid/flexbox layout
+- Responsive CSS grid/flexbox layout. The standalone task page has nine interactive activities, including a Router study guide, searchable course catalog, and portfolio challenge.
 
 ## Run locally
 1. Install Node.js.
